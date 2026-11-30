@@ -35,4 +35,6 @@ output "firebase_web_config" {
 
 output "sentry_dsns" {
   value = { for k, v in data.sentry_key.this : k => v.dsn["public"] }
+  # DSNs are public by design, but the provider marks them sensitive.
+  sensitive = true
 }

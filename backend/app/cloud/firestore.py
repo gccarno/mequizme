@@ -14,7 +14,13 @@ import httpx
 
 API = "https://firestore.googleapis.com/v1"
 BATCH = 500  # Firestore's per-request write limit
-OK, ALREADY_EXISTS, FAILED_PRECONDITION = 0, 6, 9  # gRPC status codes in batchWrite results
+OK, ALREADY_EXISTS, FAILED_PRECONDITION = 0, 6, 9  # gRPC status codes, one per write
+UNKNOWN = 2
+# A rejected commit names the failure in error.status; map it to the gRPC code.
+_STATUS_CODES = {"CANCELLED": 1, "UNKNOWN": 2, "INVALID_ARGUMENT": 3, "DEADLINE_EXCEEDED": 4, "NOT_FOUND": 5,
+                 "ALREADY_EXISTS": 6, "PERMISSION_DENIED": 7, "RESOURCE_EXHAUSTED": 8,
+                 "FAILED_PRECONDITION": 9, "ABORTED": 10, "OUT_OF_RANGE": 11, "UNIMPLEMENTED": 12,
+                 "INTERNAL": 13, "UNAVAILABLE": 14, "DATA_LOSS": 15}
 
 
 class FirestoreError(RuntimeError):
@@ -107,13 +113,38 @@ class Firestore:
     def delete(name: str) -> dict:
         return {"delete": name}
 
+    def _commit(self, writes: list[dict]) -> int:
+        """One atomic commit. Returns OK, or the gRPC code of the failure that rejected it.
+        Raises for failures that aren't about the writes (bad token, server trouble without a status)."""
+        r = self.http.post(f"{API}/{self.root}:commit", json={"writes": writes}, timeout=60,
+                           headers={"Authorization": f"Bearer {self.token()}"})
+        if r.status_code < 400:
+            return OK
+        try:
+            status = r.json()["error"]["status"]
+        except (ValueError, KeyError, TypeError):
+            status = None
+        if r.status_code == 401 or status is None:
+            raise FirestoreError(f"Firestore {r.status_code}: {r.text[:300]}")
+        return _STATUS_CODES.get(status, UNKNOWN)
+
     def batch_write(self, writes: list[dict]) -> list[int]:
         """Apply writes independently: one failed precondition doesn't sink the others.
-        Returns a gRPC status code per write (OK, or FAILED_PRECONDITION etc.)."""
+        Returns a gRPC status code per write (OK, or FAILED_PRECONDITION etc.).
+
+        Firestore's own batchWrite would do this, but it refuses Firebase user tokens (it needs
+        IAM credentials), so: commit each chunk at once, and if that's rejected, retry its writes
+        one by one to learn which failed."""
         codes: list[int] = []
         for i in range(0, len(writes), BATCH):
-            res = self._post(f"{self.root}:batchWrite", {"writes": writes[i:i + BATCH]})
-            codes += [s.get("code", OK) for s in res.get("status", [])]
+            chunk = writes[i:i + BATCH]
+            code = self._commit(chunk)
+            if code == OK:
+                codes += [OK] * len(chunk)
+            elif len(chunk) == 1:
+                codes.append(code)
+            else:
+                codes += [self._commit([w]) for w in chunk]
         return codes
 
     def query_since(self, parent: str, collection: str, field: str, after: str | None) -> list[dict]:

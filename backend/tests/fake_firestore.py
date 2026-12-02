@@ -19,6 +19,10 @@ ROOT = f"projects/{PROJECT}/databases/(default)/documents"
 APPEND_ONLY = re.compile(rf"^{re.escape(ROOT)}/users/[^/]+/(reviews|attempts|draftDecisions)/[^/]+$")
 
 
+COMMIT_ERRORS = {6: (409, "ALREADY_EXISTS"), 7: (403, "PERMISSION_DENIED"), 9: (400, "FAILED_PRECONDITION"),
+                 14: (503, "UNAVAILABLE")}
+
+
 class FakeFirestore:
     def __init__(self):
         self.docs: dict[str, dict] = {}
@@ -79,7 +83,19 @@ class FakeFirestore:
         uid = auth[len("Bearer id-"):]
         owned = f"{ROOT}/users/{uid}/"
         if url.endswith(":batchWrite"):
-            return httpx.Response(200, json={"status": [self._write(w, owned) for w in body["writes"]]})
+            # Like the real service: batchWrite needs IAM credentials, not a Firebase user token.
+            return httpx.Response(403, json={"error": {"code": 403, "status": "PERMISSION_DENIED",
+                                                       "message": "Missing or insufficient permissions."}})
+        if url.endswith(":commit"):
+            # Atomic: the first rejected write undoes the others and fails the request.
+            before, writes_before = dict(self.docs), self.writes
+            for w in body["writes"]:
+                code = self._write(w, owned)
+                if code["code"] != 0:
+                    self.docs, self.writes = before, writes_before
+                    http, status = COMMIT_ERRORS.get(code["code"], (500, "INTERNAL"))
+                    return httpx.Response(http, json={"error": {"code": http, "status": status}})
+            return httpx.Response(200, json={"writeResults": [{} for _ in body["writes"]]})
         if url.endswith(":batchGet"):
             out = []
             for n in body["documents"]:

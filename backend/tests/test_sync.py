@@ -12,9 +12,31 @@ from fastapi.testclient import TestClient
 from app.core.db import Database
 from app.main import create_app
 from fake_firestore import PROJECT, FakeFirestore
+from pristine import pristine_copy
 
 UID = "alice"
 SECTION1 = "0e9ec33c-58a4-5c37-8b1c-f74b08d26523"
+
+
+DRAFT_NEW = "draft-new-question"
+
+
+@pytest.fixture
+def content(tmp_path):
+    """Per test, since phone decisions write into the pack files. Adds two drafts to a pack:
+    an AI-written question, and suggested changes to an existing question."""
+    root = pristine_copy(tmp_path / "content")
+    path = next(p for p in sorted(root.rglob("*.json")) if "section1" in p.name)
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    mcq = next(i for i in doc["items"] if i["type"] == "mcq_single")
+    doc["items"].append({**json.loads(json.dumps(mcq)), "id": DRAFT_NEW, "status": "draft",
+                         "draft": {"fields": ["prompt", "choices", "answer"], "by": "test"}})
+    fields = doc["items"][0]
+    fields["draft"] = {"fields": ["explanation"], "by": "test",
+                       "previous": {"explanation": fields.get("explanation", "")}}
+    fields["explanation"] = "Suggested by the tutor."
+    path.write_text(json.dumps(doc), encoding="utf-8")
+    return root
 
 
 @pytest.fixture
@@ -126,7 +148,7 @@ def test_second_sync_is_a_no_op(web, fake):
     writes = fake.writes
     rep = _sync(web)
     assert rep["pushed"] == {"content": 0, "reviews": 0, "srs": 0, "attempts": 0}
-    assert rep["pulled"] == {"reviews": 0, "srs": 0, "attempts": 0}
+    assert rep["pulled"] == {"draftDecisions": 0, "reviews": 0, "srs": 0, "attempts": 0}
     assert fake.writes == writes
 
 
@@ -155,12 +177,13 @@ def test_pack_not_advertised_until_its_items_land(web, fake, monkeypatch):
     assert len(fake.collection(UID, "packs")) == 9
 
 
-def test_drafts_are_not_published(web, fake):
+def test_drafts_are_published_with_their_status(web, fake):
     _sync(web)
     with _db(web) as conn:
         drafts = {r[0] for r in conn.execute("SELECT id FROM items WHERE status = 'draft'")}
-    pushed = {n.rsplit("/", 1)[1] for n in fake.docs if "/items/" in n}
-    assert pushed and not (drafts & pushed)
+    docs = {n.rsplit("/", 1)[1]: d for n, d in fake.docs.items() if "/items/" in n}
+    assert drafts and drafts <= set(docs)
+    assert {docs[i]["fields"]["status"]["stringValue"] for i in drafts} == {"draft"}
 
 
 # --- pull from the phone --------------------------------------------------------------------
@@ -326,3 +349,71 @@ def test_migrates_pre_sync_database(tmp_path):
         assert len(set(uuids)) == 2 and all(uuids)
         s = conn.execute("SELECT last_reviewed_at, dirty FROM srs_state").fetchone()
         assert s["last_reviewed_at"] == "2026-01-03T00:00:00+00:00" and s["dirty"] == 1
+
+
+# --- draft decisions from the phone ---------------------------------------------------------
+
+def _drafts(c) -> tuple[str, str]:
+    """A generated question, and a published question with suggested field changes."""
+    with _db(c) as conn:
+        new = conn.execute("SELECT id FROM items WHERE status = 'draft' ORDER BY id").fetchone()[0]
+        fields = conn.execute("SELECT id FROM items WHERE status != 'draft' AND json_extract(body, '$.draft') "
+                              "IS NOT NULL ORDER BY id").fetchone()[0]
+    return new, fields
+
+
+def _decide(fake, item_id, action, edits=None):
+    did = str(uuid.uuid4())
+    doc = {"id": did, "itemId": item_id, "action": action,
+           "decidedAt": datetime.now(timezone.utc), "device": "android"}
+    if edits is not None:
+        doc["edits"] = json.dumps(edits)
+    fake.phone_write(f"users/{UID}/draftDecisions/{did}", doc)
+
+
+def _item_doc(fake, item_id):
+    return next((d for n, d in fake.docs.items() if n.endswith(f"/items/{item_id}")), None)
+
+
+def test_phone_accepts_a_draft_with_edits(web, fake):
+    new, _ = _drafts(web)
+    _sync(web)
+    _decide(fake, new, "accept", {"explanation": "Written on the phone."})
+    rep = _sync(web)
+    assert rep["pulled"]["draftDecisions"] == 1
+    with _db(web) as conn:
+        status, body = conn.execute("SELECT status, body FROM items WHERE id = ?", (new,)).fetchone()
+    assert status == "reviewed" and json.loads(body)["explanation"] == "Written on the phone."
+    assert "draft" not in json.loads(body)
+    # Republished in the same sync, so the phone sees the outcome on its next pull.
+    assert _item_doc(fake, new)["fields"]["status"]["stringValue"] == "reviewed"
+
+
+def test_phone_rejects_drafts(web, fake):
+    new, fields = _drafts(web)
+    _sync(web)
+    _decide(fake, new, "reject")
+    _decide(fake, fields, "reject")
+    assert _sync(web)["pulled"]["draftDecisions"] == 2
+    with _db(web) as conn:
+        assert conn.execute("SELECT 1 FROM items WHERE id = ?", (new,)).fetchone() is None
+        body = json.loads(conn.execute("SELECT body FROM items WHERE id = ?", (fields,)).fetchone()[0])
+    assert "draft" not in body
+    assert _item_doc(fake, new) is None  # the generated question is gone from the cloud too
+    assert "draft" not in json.loads(_item_doc(fake, fields)["fields"]["body"]["stringValue"])
+
+
+def test_stale_or_invalid_decisions_are_skipped(web, fake):
+    new, fields = _drafts(web)
+    _sync(web)
+    assert web.post(f"/api/items/{new}/accept").status_code == 200  # settled on the web first
+    _decide(fake, new, "reject")
+    _decide(fake, "no-such-item", "accept")
+    _decide(fake, fields, "accept", {"difficulty": 99})
+    _decide(fake, fields, "shrug")
+    assert _sync(web)["pulled"]["draftDecisions"] == 0
+    with _db(web) as conn:
+        assert conn.execute("SELECT status FROM items WHERE id = ?", (new,)).fetchone()[0] == "reviewed"
+    # The cursor moved past them: they aren't retried.
+    assert _sync(web)["pulled"]["draftDecisions"] == 0
+

@@ -21,8 +21,10 @@ service cloud.firestore {
     match /users/{uid}/packs/{packId}/items/{id} { allow write: if isOwner(uid); }
     match /users/{uid}/srs/{id}      { allow write: if isOwner(uid); }
 
-    // Review log and submitted attempts are append-only, so a buggy client can't rewrite history.
-    match /users/{uid}/reviews/{id}  { allow create: if isOwner(uid); }
-    match /users/{uid}/attempts/{id} { allow create: if isOwner(uid); }
+    // Review log, submitted attempts and draft decisions (phone -> web) are append-only,
+    // so a buggy client can't rewrite history.
+    match /users/{uid}/reviews/{id}        { allow create: if isOwner(uid); }
+    match /users/{uid}/attempts/{id}       { allow create: if isOwner(uid); }
+    match /users/{uid}/draftDecisions/{id} { allow create: if isOwner(uid); }
   }
 }

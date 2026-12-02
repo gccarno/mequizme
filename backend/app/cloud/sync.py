@@ -1,7 +1,9 @@
 """Two-way sync between the local SQLite DB and users/{uid}/ in Firestore.
 
 Data model and merge rules: docs/sync.md. In short:
-  packs, items   web -> cloud, skipped when the content hash is unchanged
+  packs, items   web -> cloud, skipped when the content hash is unchanged (drafts included,
+                 marked by `status`)
+  draftDecisions phone -> web: accept/reject a draft; the web applies it, then republishes
   reviews        append-only union keyed by uuid
   srs            per item, the schedule with the later lastReviewedAt wins
   attempts       submitted attempts, create-only
@@ -14,11 +16,19 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 from dataclasses import asdict, dataclass, field
+from pathlib import Path
+
+from fastapi import HTTPException
+from pydantic import ValidationError
 
 from app.cloud.firestore import ALREADY_EXISTS, FAILED_PRECONDITION, OK, Firestore, decode_fields, parse_ts
 from app.core.db import Database
+from app.core.drafts import Edits, accept_item, reject_item
 from app.core.scheduler import apply_remote_srs, now_utc
+
+log = logging.getLogger(__name__)
 
 DEVICE = "web"
 _DONE_CREATE = {OK, ALREADY_EXISTS, FAILED_PRECONDITION}  # create-only write landed, now or earlier
@@ -91,10 +101,10 @@ def push_content(db: Database, fs: Firestore, uid: str) -> int:
         for p in conn.execute("SELECT id, name, exam, body FROM packs"):
             packs[f"users/{uid}/packs/{p['id']}"] = {"id": p["id"], "name": p["name"], "exam": p["exam"],
                                                      "body": p["body"]}
-        for i in conn.execute("SELECT id, pack_id, position, type, topics, body FROM items WHERE status != 'draft'"):
+        for i in conn.execute("SELECT id, pack_id, position, type, status, topics, body FROM items"):
             path = f"users/{uid}/packs/{i['pack_id']}/items/{i['id']}"
             items[path] = {"id": i["id"], "packId": i["pack_id"], "position": i["position"], "type": i["type"],
-                           "topics": json.loads(i["topics"]), "body": i["body"]}
+                           "status": i["status"], "topics": json.loads(i["topics"]), "body": i["body"]}
             by_pack.setdefault(f"users/{uid}/packs/{i['pack_id']}", []).append(path)
         known = {r["path"]: r["hash"] for r in conn.execute("SELECT path, hash FROM cloud_content")
                  if r["path"].startswith(f"users/{uid}/")}
@@ -281,8 +291,34 @@ def pull_attempts(db: Database, fs: Firestore, uid: str) -> int:
     return added
 
 
-def sync_once(db: Database, fs: Firestore, uid: str) -> SyncReport:
+def pull_decisions(db: Database, fs: Firestore, uid: str, content_dir: Path) -> int:
+    """Apply drafts accepted or rejected on the phone, through the Drafts page's own rules.
+    A decision about a draft that's already been settled here (409) or deleted (404) is
+    dropped: the phone sees the outcome when the content syncs back."""
+    docs = _pull(db, fs, uid, "draftDecisions")
+    applied = 0
+    with db.connect() as conn:
+        for d in docs:
+            f = decode_fields(d["fields"])
+            try:
+                if f.get("action") == "accept":
+                    edits = Edits.model_validate_json(f["edits"]) if f.get("edits") else None
+                    accept_item(conn, content_dir, f["itemId"], edits)
+                elif f.get("action") == "reject":
+                    reject_item(conn, content_dir, f["itemId"])
+                else:
+                    continue
+                applied += 1
+            except (HTTPException, ValidationError, KeyError) as e:
+                log.info("skipped draft decision %s: %s", d["name"].rsplit("/", 1)[-1], e)
+    _advance(db, "draftDecisions", docs)
+    return applied
+
+
+def sync_once(db: Database, fs: Firestore, uid: str, content_dir: Path | None = None) -> SyncReport:
     rep = SyncReport()
+    if content_dir is not None:  # before pushing content, so the outcome goes up in this sync
+        rep.pulled["draftDecisions"] = pull_decisions(db, fs, uid, content_dir)
     rep.pushed["content"] = push_content(db, fs, uid)
     rep.pushed["reviews"] = push_reviews(db, fs, uid)
     rep.pushed["srs"] = push_srs(db, fs, uid)

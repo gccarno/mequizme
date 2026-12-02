@@ -5,12 +5,10 @@ from __future__ import annotations
 import json
 import sqlite3
 
-from fastapi import APIRouter, Depends, HTTPException, Request
-from pydantic import BaseModel, Field
+from fastapi import APIRouter, Depends, Request
 
 from app.api.deps import get_conn, topic_names
-from app.core.packfile import update_item
-from app.core.schema import Resource
+from app.core.drafts import Edits, accept_item, reject_item
 
 router = APIRouter(prefix="/api", tags=["drafts"])
 
@@ -41,52 +39,13 @@ def count_drafts(conn: sqlite3.Connection = Depends(get_conn)) -> dict:
     return {"count": row["n"]}
 
 
-class Edits(BaseModel):
-    """Reviewer's changes, applied before accepting."""
-
-    explanation: str | None = Field(default=None, max_length=10000)
-    choiceRationales: dict[str, str] | None = None
-    resources: list[Resource] | None = None
-    topics: list[str] | None = None
-    difficulty: int | None = Field(default=None, ge=1, le=5)
-
-
 @router.post("/items/{item_id}/accept")
 def accept(item_id: str, request: Request, edits: Edits | None = None,
            conn: sqlite3.Connection = Depends(get_conn)) -> dict:
-    changes = edits.model_dump(exclude_unset=True, mode="json") if edits else {}
-
-    def change(item: dict) -> dict:
-        if not item.get("draft") and item.get("status") != "draft":
-            raise HTTPException(409, "nothing to review on this item")
-        for k, v in changes.items():
-            if v in (None, "", [], {}):
-                item.pop(k, None)
-            else:
-                item[k] = v
-        item.pop("draft", None)
-        item["status"] = "reviewed"
-        return item
-
-    return update_item(conn, request.app.state.content_dir, item_id, change)
+    return accept_item(conn, request.app.state.content_dir, item_id, edits)
 
 
 @router.post("/items/{item_id}/reject")
 def reject(item_id: str, request: Request, conn: sqlite3.Connection = Depends(get_conn)) -> dict:
-    def change(item: dict) -> dict | None:
-        draft = item.get("draft")
-        if item.get("status") == "draft":
-            return None  # a generated question: rejecting deletes it
-        if not draft:
-            raise HTTPException(409, "nothing to review on this item")
-        previous = draft.get("previous") or {}
-        for f in draft.get("fields", []):
-            if f in previous:
-                item[f] = previous[f]
-            else:
-                item.pop(f, None)
-        item.pop("draft", None)
-        return item
-
-    saved = update_item(conn, request.app.state.content_dir, item_id, change)
+    saved = reject_item(conn, request.app.state.content_dir, item_id)
     return {"deleted": saved is None, "item": saved}

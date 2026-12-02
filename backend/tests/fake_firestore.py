@@ -16,7 +16,7 @@ from app.cloud.firestore import decode_fields, encode_fields
 
 PROJECT = "test-project"
 ROOT = f"projects/{PROJECT}/databases/(default)/documents"
-APPEND_ONLY = re.compile(rf"^{re.escape(ROOT)}/users/[^/]+/(reviews|attempts)/[^/]+$")
+APPEND_ONLY = re.compile(rf"^{re.escape(ROOT)}/users/[^/]+/(reviews|attempts|draftDecisions)/[^/]+$")
 
 
 class FakeFirestore:

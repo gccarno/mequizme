@@ -27,12 +27,34 @@ The web app writes a pack doc only after all of its item writes have succeeded. 
 | field | type | |
 |---|---|---|
 | id, packId, type | string | type: `flashcard`, `cloze`, `mcq_single`, `mcq_multi`, `true_false`, `short_answer` |
+| status | string | `reviewed`, or `draft` for a question the AI tutor wrote that nobody has accepted yet |
 | position | int | order within the pack |
 | topics | array<string> | topic ids |
 | body | string (JSON) | the full Study Pack v2 item (`schema/studypack.v2.schema.json`) |
 | contentHash | string | |
 
-Only items with status `reviewed` are published. When an item is removed from a pack, the web app deletes its doc.
+All items are published, drafts included. When an item is removed from a pack, the web app deletes its doc.
+
+Two kinds of item wait for review, exactly as on the web app's Drafts page:
+- `status: "draft"`: a whole question the AI tutor wrote. Don't study or quiz it until it's accepted.
+- `status: "reviewed"` with a `draft` object in `body`: suggested changes to a published question. `draft.fields` lists the changed fields, whose new values are already in the body; `draft.previous` holds the old values where there were any. The question can be studied as normal.
+
+### `draftDecisions/{uuid}`: written by the phone, applied by web; **create-only**
+| field | type | |
+|---|---|---|
+| id | string | same as the doc id (UUID v4) |
+| itemId | string | |
+| action | string | `accept` or `reject` |
+| edits | string (JSON)? | accept only: changes to apply first. Same shape as the web's `POST /api/items/{id}/accept`: `explanation`, `choiceRationales`, `resources`, `topics`, `difficulty` |
+| decidedAt | timestamp | |
+| device | string | |
+| syncedAt | server timestamp | |
+
+The web app's pack files are the only copy of question content, so the phone never edits items itself. On each sync, before pushing content, the web app pulls new decisions and applies each one through the Drafts page's own accept and reject code:
+- accepting removes `draft` and sets `status: "reviewed"`;
+- rejecting deletes a generated question, or restores the previous values of suggested fields.
+
+The result goes up in the same sync, and the phone sees it when the pack's `itemsHash` changes. A decision about a draft that's already settled (accepted or rejected on the web first) or no longer exists is skipped and isn't retried. Until the web app syncs, the phone should hide drafts it has decided on.
 
 ### `reviews/{uuid}`: both sides; **create-only** (rules forbid update and delete)
 | field | type | |

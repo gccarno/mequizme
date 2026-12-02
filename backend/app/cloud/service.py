@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import os
 import threading
+from pathlib import Path
 
 import httpx
 
@@ -22,8 +23,9 @@ class NotConnected(RuntimeError):
 
 class CloudService:
     def __init__(self, db: Database, api_key: str | None, project: str | None,
-                 http: httpx.Client | None = None, interval: float = 300):
+                 http: httpx.Client | None = None, interval: float = 300, content_dir: Path | None = None):
         self.db, self.api_key, self.project, self.interval = db, api_key, project, interval
+        self.content_dir = content_dir  # where accepted/rejected drafts are written
         self.http = http or httpx.Client()
         self._sync_lock = threading.Lock()
         self._stop = threading.Event()
@@ -31,13 +33,14 @@ class CloudService:
         self._tokens: auth.TokenSource | None = None
 
     @classmethod
-    def from_env(cls, db: Database, http: httpx.Client | None = None) -> CloudService:
+    def from_env(cls, db: Database, http: httpx.Client | None = None,
+                 content_dir: Path | None = None) -> CloudService:
         try:
             interval = float(os.environ.get("MEQUIZME_SYNC_INTERVAL", "300"))
         except ValueError:
             interval = 300
         return cls(db, os.environ.get("MEQUIZME_FIREBASE_API_KEY"), os.environ.get("MEQUIZME_FIREBASE_PROJECT"),
-                   http, interval)
+                   http, interval, content_dir)
 
     @property
     def configured(self) -> bool:
@@ -90,7 +93,7 @@ class CloudService:
                 self._tokens = auth.TokenSource(self.http, self.api_key, acct["refresh_token"])
             fs = Firestore(self.http, self.project, self._tokens)
             try:
-                report = sync_once(self.db, fs, acct["uid"])
+                report = sync_once(self.db, fs, acct["uid"], self.content_dir)
             except Exception as e:
                 set_meta(self.db, "last_error", str(e)[:500])
                 raise

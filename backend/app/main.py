@@ -81,7 +81,7 @@ def create_app(content_dir: Path | None = None, db_path: Path | str | None = Non
         reason = "AI features are off."
     app.state.llm, app.state.llm_reason = llm, (None if llm else reason)
     app.state.jobs = JobRunner(app.state.db, content_dir, llm) if llm else None
-    app.state.cloud = CloudService.from_env(app.state.db, cloud_http)
+    app.state.cloud = CloudService.from_env(app.state.db, cloud_http, content_dir)
     for r in (packs.router, quiz.router, stats.router, study.router, ai.router, drafts.router, cloud.router):
         app.include_router(r)
 

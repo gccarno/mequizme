@@ -478,3 +478,32 @@ pre code { background: none; padding: 0; }
   .draft-card { padding: 1rem; }
   .top { gap: 1rem; flex-wrap: wrap; }
 }
+
+/* --- your notes and corrections on a question ----------------------------------------------- */
+.qnotes { margin-top: 1.25rem; display: grid; gap: 0.6rem; }
+.qnote-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.qnote {
+  display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: baseline;
+  padding: 0.5rem 0.75rem; border-left: 3px solid var(--graphite); background: var(--sheet);
+  border-radius: 0 var(--radius) var(--radius) 0; font-size: var(--t-sm);
+}
+.qnote:not(.is-note) { border-left-color: var(--flag); }
+.qnote.is-resolved { border-left-color: var(--correct); color: var(--graphite); }
+.qnote-kind { font-weight: 700; }
+.qnote-text { flex: 1 1 20rem; white-space: pre-wrap; }
+.qnote-actions { display: flex; gap: 0.75rem; margin-left: auto; }
+.qnote-buttons { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.qnote-buttons .btn { font-size: var(--t-sm); }
+.qnote-form, .qeditor { display: grid; gap: 0.75rem; padding: 0.75rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--sheet); }
+.qnote-form textarea, .qeditor textarea, .qeditor input:not([type="radio"]):not([type="checkbox"]) {
+  width: 100%; font: inherit; font-weight: 400; padding: 0.4rem 0.5rem; color: var(--ink); background: var(--paper);
+  border: 1px solid var(--rule); border-radius: var(--radius);
+}
+.qeditor .field { display: grid; gap: 0.3rem; border: 0; padding: 0; margin: 0; }
+.qeditor .field > span, .qeditor legend { font-weight: 700; font-size: var(--t-sm); padding: 0; margin-bottom: 0.3rem; }
+.qeditor-choice { display: grid; grid-template-columns: 3rem 1fr; gap: 0.5rem; align-items: start; margin-bottom: 0.6rem; }
+.qeditor-key { display: flex; gap: 0.3rem; align-items: center; font-weight: 700; padding-top: 0.4rem; }
+.qeditor-texts { display: grid; gap: 0.3rem; }
+.qeditor-texts input + input { font-size: var(--t-sm); }
+.qeditor .check { display: flex; gap: 0.5rem; align-items: center; font-size: var(--t-sm); }
+.qeditor .qeditor-texts input + input { font-size: var(--t-sm); }

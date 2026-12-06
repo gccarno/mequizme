@@ -14,7 +14,7 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from app.api import ai, cloud, drafts, packs, quiz, stats, study
+from app.api import ai, cloud, drafts, packs, questions, quiz, stats, study
 from app.cloud.service import CloudService
 from app.core.db import Database
 from app.core.ingest import ingest_dir
@@ -82,7 +82,7 @@ def create_app(content_dir: Path | None = None, db_path: Path | str | None = Non
     app.state.llm, app.state.llm_reason = llm, (None if llm else reason)
     app.state.jobs = JobRunner(app.state.db, content_dir, llm) if llm else None
     app.state.cloud = CloudService.from_env(app.state.db, cloud_http, content_dir)
-    for r in (packs.router, quiz.router, stats.router, study.router, ai.router, drafts.router, cloud.router):
+    for r in (packs.router, quiz.router, stats.router, study.router, ai.router, drafts.router, questions.router, cloud.router):
         app.include_router(r)
 
     if os.environ.get("MEQUIZME_DEBUG"):

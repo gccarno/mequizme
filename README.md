@@ -30,6 +30,10 @@ Content is read from `content/` at startup (`MEQUIZME_CONTENT` to override). You
   **new quiz from the question bank**: a fresh random draw across packs each time, in proportion
   to the exam's topic weights. Pick the size, timed or practice, which topics, and whether to draw
   from any question, ones you haven't answered yet, or ones you got wrong last time.
+- **Notes and corrections**: under any question, in a quiz or on the review page, add a note
+  or report a problem (misleading, wrong answer key, outdated, typo). Once the answer is shown,
+  **Edit question** fixes the wording, choices, key and explanation in the pack file; fixing a
+  key rescores the answers you already gave. The **Notes** page lists open reports.
 - **Practice mode**: each answer is checked right away, with the explanation, why each wrong
   choice is wrong, and reading links. Answers lock once checked.
 - **Timed mode**: countdown (2 min/question by default), answer sheet navigator, flag for review,

@@ -42,6 +42,38 @@ export interface AttemptEntry {
   item: AttemptItem;
   revealed?: boolean;
   response: ResponseView | null;
+  notes: Note[];
+}
+
+export type NoteKind = "note" | "misleading" | "wrong_answer" | "outdated" | "typo";
+
+export interface Note {
+  id: string;
+  itemId: string;
+  attemptId: string | null;
+  kind: NoteKind;
+  text: string;
+  createdAt: string;
+  resolvedAt: string | null;
+}
+
+export type ListedNote = Note & {
+  item: { id: string; prompt?: string; packId?: string; packName?: string; missing?: boolean };
+};
+
+/** Fields to replace on a question. "" or [] clears an optional field. */
+export interface ItemEdit {
+  prompt?: string;
+  choices?: { id: string; text: string }[];
+  answer?: { choiceIds?: string[]; text?: string; accepted?: string[] };
+  explanation?: string;
+  choiceRationales?: Record<string, string>;
+  resolveNotes?: string[];
+}
+
+export interface ItemEditResult {
+  item: Item;
+  regraded: { responses: number; attempts: number };
 }
 
 export interface AttemptSummary {
@@ -285,4 +317,14 @@ export const api = {
   cloudSync: () => request<SyncResult>("/api/cloud/sync", { method: "POST" }),
   dueQuestions: (params: { packId?: string; exam?: string }) =>
     request<{ count: number; itemIds: string[] }>(`/api/study/due-questions${qs(params)}`),
+  item: (id: string) => request<Item>(`/api/study/items/${encodeURIComponent(id)}`),
+  editItem: (id: string, body: ItemEdit) =>
+    request<ItemEditResult>(`/api/items/${encodeURIComponent(id)}`, { method: "PUT", body: JSON.stringify(body) }),
+  addNote: (itemId: string, body: { kind: NoteKind; text: string; attemptId?: string }) =>
+    request<Note>(`/api/items/${encodeURIComponent(itemId)}/notes`, { method: "POST", body: JSON.stringify(body) }),
+  updateNote: (id: string, body: { text?: string; resolved?: boolean }) =>
+    request<Note>(`/api/notes/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
+  deleteNote: (id: string) => request<void>(`/api/notes/${id}`, { method: "DELETE" }),
+  notes: (status: "open" | "all") => request<ListedNote[]>(`/api/notes${qs({ status })}`),
+  noteCount: () => request<{ open: number }>("/api/notes/count"),
 };

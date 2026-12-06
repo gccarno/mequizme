@@ -7,6 +7,7 @@ import { CONFIDENCE_KEYS, ConfidencePicker } from "../components/Confidence";
 import { Feedback } from "../components/Feedback";
 import { TutorHelp } from "../components/Tutor";
 import { Markdown } from "../components/Markdown";
+import { QuestionNotes } from "../components/QuestionNotes";
 import { Timer } from "../components/Timer";
 
 export function QuizRunner() {
@@ -127,8 +128,8 @@ function Runner({ attempt }: { attempt: Attempt }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
-      if (t.tagName === "INPUT" && (t as HTMLInputElement).type === "number") return;
-      if (t.tagName === "TEXTAREA" || e.metaKey || e.ctrlKey || e.altKey) return;
+      // Typing a note or a correction must not pick answers or move on.
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
       const choices = item.choices ?? [];
       const key = e.key.toUpperCase();
       const byLetter = choices.find((c) => c.id === key);
@@ -243,6 +244,16 @@ function Runner({ attempt }: { attempt: Attempt }) {
           )}
 
           {save.error && <p className="error">{save.error.message}</p>}
+
+          {!item.missing && (
+            <QuestionNotes
+              key={item.id}
+              item={item}
+              notes={entry.notes ?? []}
+              attemptId={attempt.id}
+              canEdit={revealed && !isExam}
+            />
+          )}
 
           <div className="question-actions">
             {isExam && (

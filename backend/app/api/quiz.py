@@ -14,6 +14,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from app.api.deps import get_conn, load_items, topic_names
+from app.api.questions import notes_for
 from app.core.analytics import build_drill, by_item, exam_context, load_observations
 from app.core.db import dumps
 from app.core.grading import grade, is_gradable
@@ -232,6 +233,9 @@ def _view(conn, att: sqlite3.Row) -> dict:
         if not reveal:
             item = {k: v for k, v in item.items() if k not in HIDDEN_FIELDS}
         out_items.append({"item": item, "revealed": reveal, "response": _response_dict(r, reveal)})
+    notes = notes_for(conn, item_ids)
+    for e in out_items:
+        e["notes"] = notes.get(e["item"]["id"], [])
     pack_ids = {it["packId"] for it in items.values()}
     return {
         **_summary(att),

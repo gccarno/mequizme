@@ -94,6 +94,17 @@ CREATE TABLE IF NOT EXISTS ai_explanations (    -- "explain my mistake", cached 
     PRIMARY KEY (item_id, choice_key)
 );
 
+CREATE TABLE IF NOT EXISTS item_notes (          -- your notes and problem reports on questions
+    id TEXT PRIMARY KEY,
+    item_id TEXT NOT NULL,
+    attempt_id TEXT REFERENCES attempts(id) ON DELETE SET NULL,  -- the quiz it was written in, if any
+    kind TEXT NOT NULL,             -- note | misleading | wrong_answer | outdated | typo
+    text TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL,
+    resolved_at TEXT
+);
+CREATE INDEX IF NOT EXISTS item_notes_item ON item_notes(item_id, created_at);
+
 CREATE TABLE IF NOT EXISTS cloud_account (      -- the signed-in Firebase user this DB syncs with (one row)
     id INTEGER PRIMARY KEY CHECK (id = 1),
     uid TEXT NOT NULL,

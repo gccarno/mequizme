@@ -12,6 +12,7 @@ import { CloudSync } from "./components/CloudSync";
 import { useAiStatus } from "./components/Tutor";
 import { AttemptReview } from "./pages/AttemptReview";
 import { Drafts } from "./pages/Drafts";
+import { Notes } from "./pages/Notes";
 import { Flashcards } from "./pages/Flashcards";
 import { History } from "./pages/History";
 import { Library } from "./pages/Library";
@@ -44,6 +45,23 @@ function TutorLink() {
   );
 }
 
+/** Open problem reports on questions. */
+function NotesLink() {
+  const count = useQuery({ queryKey: ["note-count"], queryFn: api.noteCount });
+  const n = count.data?.open ?? 0;
+  return (
+    <NavLink to="/notes">
+      Notes
+      {n > 0 && (
+        <span className="nav-count">
+          {n}
+          <span className="visually-hidden"> open reports</span>
+        </span>
+      )}
+    </NavLink>
+  );
+}
+
 function App() {
   return (
     <>
@@ -60,6 +78,7 @@ function App() {
           </NavLink>
           <NavLink to="/progress">Progress</NavLink>
           <NavLink to="/history">History</NavLink>
+          <NotesLink />
           <TutorLink />
         </nav>
         <CloudSync />
@@ -73,6 +92,7 @@ function App() {
           <Route path="/progress" element={<Progress />} />
           <Route path="/history" element={<History />} />
           <Route path="/drafts" element={<Drafts />} />
+          <Route path="/notes" element={<Notes />} />
           <Route
             path="*"
             element={

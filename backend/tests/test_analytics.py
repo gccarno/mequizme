@@ -136,6 +136,32 @@ def test_exam_in_progress_is_not_counted_and_blanks_count_after_submit(client):
     assert s["trend"][-1]["total"] == 10
 
 
+def test_custom_quiz_draws_from_unseen_or_missed_questions(client):
+    att = client.post("/api/attempts", json={"mode": "practice", "packId": SECTION1}).json()
+    keys = dict(zip((e["item"]["id"] for e in att["items"]), SECTION1_KEYS))
+    ids = [e["item"]["id"] for e in att["items"]]
+    right = [_answer(client, att, n, keys[ids[n]]) for n in (0, 1)]
+    wrong = [_answer(client, att, n, _wrong(keys[ids[n]])) for n in (2, 3)]
+    client.post(f"/api/attempts/{att['id']}/submit")  # six left unanswered: still unseen
+
+    def draw(pool, **kw):
+        return client.post("/api/attempts", json={"mode": "practice", "exam": DML, "pool": pool, "seed": 2} | kw)
+
+    missed = draw("missed").json()
+    assert sorted(e["item"]["id"] for e in missed["items"]) == sorted(wrong)
+    unseen = draw("unseen", topics=["databricks-ml"]).json()["items"]
+    assert unseen and all("databricks-ml" in e["item"]["topics"] for e in unseen)
+    assert not {e["item"]["id"] for e in unseen} & set(right + wrong)
+    assert set(ids) - set(right + wrong) <= {e["item"]["id"] for e in unseen}
+    assert draw("all", count=40).json()["total"] == 40
+    # fix one miss, and it leaves the missed pool
+    redo = client.post("/api/attempts", json={"mode": "practice", "itemIds": [wrong[0]]}).json()
+    _answer(client, redo, 0, keys[wrong[0]])
+    assert [e["item"]["id"] for e in draw("missed").json()["items"]] == [wrong[1]]
+    assert draw("missed", topics=["model-deployment"]).status_code == 422  # nothing matches
+    assert draw("bogus").status_code == 422
+
+
 def test_drill_targets_weak_topic_and_due_misses(client, monkeypatch):
     # miss every Section 4 (model deployment) question in a timed exam
     s4 = "model-deployment"

@@ -76,6 +76,7 @@ export interface AttemptCreate {
   shuffle?: boolean;
   name?: string;
   drill?: boolean;
+  pool?: "all" | "unseen" | "missed";
 }
 
 export interface ResponseIn {

@@ -14,7 +14,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from app.api.deps import get_conn, load_items, topic_names
-from app.core.analytics import build_drill, exam_context
+from app.core.analytics import build_drill, by_item, exam_context, load_observations
 from app.core.db import dumps
 from app.core.grading import grade, is_gradable
 from app.core.scheduler import now_utc, record_review
@@ -37,6 +37,7 @@ class AttemptCreate(BaseModel):
     shuffle: bool | None = None
     name: str | None = None
     drill: bool = False  # with exam: target the weakest topics (or `topics`) and due reviews
+    pool: Literal["all", "unseen", "missed"] = "all"  # with exam: never answered, or wrong last time
     seed: int | None = None  # deterministic draws for tests
 
 
@@ -121,6 +122,10 @@ def select_items(conn, req: AttemptCreate) -> tuple[list[str], str, int | None, 
         items = _gradable_rows(conn, "pack_id IN (SELECT id FROM packs WHERE exam = ?)", (req.exam,))
         if req.topics:
             items = [it for it in items if set(it.get("topics", [])) & set(req.topics)]
+        if req.pool != "all":
+            history = by_item(load_observations(conn, {it["id"] for it in items}))
+            keep = (lambda hs: not hs) if req.pool == "unseen" else (lambda hs: bool(hs) and not hs[0].correct)
+            items = [it for it in items if keep(history.get(it["id"]))]
         names = topic_names(conn, {r["id"] for r in conn.execute("SELECT id FROM packs WHERE exam = ?", (req.exam,))})
         topics = [{"id": t, "name": n} for t, n in names.items()]
         weights = {}
@@ -143,7 +148,7 @@ def select_items(conn, req: AttemptCreate) -> tuple[list[str], str, int | None, 
     if req.count and len(items) > req.count:
         items = items[: req.count]
     if not items:
-        raise HTTPException(422, "no gradable questions match")
+        raise HTTPException(422, "no questions match those choices")
     return [it["id"] for it in items], req.name or name, limit, shuffle
 
 

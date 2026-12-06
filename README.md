@@ -27,7 +27,9 @@ Content is read from `content/` at startup (`MEQUIZME_CONTENT` to override). You
 ## What it does
 
 - **Library**: packs grouped by exam. Start a practice quiz, a timed quiz, flashcards, or a
-  **mock exam** that draws questions across packs in proportion to the exam's topic weights.
+  **new quiz from the question bank**: a fresh random draw across packs each time, in proportion
+  to the exam's topic weights. Pick the size, timed or practice, which topics, and whether to draw
+  from any question, ones you haven't answered yet, or ones you got wrong last time.
 - **Practice mode**: each answer is checked right away, with the explanation, why each wrong
   choice is wrong, and reading links. Answers lock once checked.
 - **Timed mode**: countdown (2 min/question by default), answer sheet navigator, flag for review,

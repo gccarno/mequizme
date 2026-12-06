@@ -38,6 +38,8 @@ Content is read from `content/` at startup (`MEQUIZME_CONTENT` to override). You
   choice is wrong, and reading links. Answers lock once checked.
 - **Timed mode**: countdown (2 min/question by default), answer sheet navigator, flag for review,
   change answers until you submit. The server enforces the deadline and submits for you at 0:00.
+  Pause stops the clock and hides the questions until you resume. End early scores and reviews
+  only the questions you answered; the rest are dropped rather than counted wrong.
 - **Review**: score, time, per-topic breakdown, missed/flagged filters, your answer against the
   correct one, explanations and links, and one-click retake of the missed questions.
 - **Spaced repetition**: flashcards use FSRS (Again/Hard/Good/Easy). Quiz answers feed the same

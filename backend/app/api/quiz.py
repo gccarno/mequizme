@@ -163,7 +163,37 @@ def _get_attempt(conn, attempt_id: str) -> sqlite3.Row:
 
 
 def _expired(att: sqlite3.Row, now: datetime) -> bool:
-    return bool(att["deadline_at"]) and att["submitted_at"] is None and now >= datetime.fromisoformat(att["deadline_at"])
+    return (bool(att["deadline_at"]) and att["submitted_at"] is None and att["paused_at"] is None
+            and now >= datetime.fromisoformat(att["deadline_at"]))
+
+
+def _unpause(conn, att: sqlite3.Row, now: datetime) -> None:
+    """End a pause: push the deadline back by the time spent paused."""
+    if att["paused_at"] is None:
+        return
+    gap = now - datetime.fromisoformat(att["paused_at"])
+    deadline = (datetime.fromisoformat(att["deadline_at"]) + gap).isoformat() if att["deadline_at"] else None
+    conn.execute(
+        "UPDATE attempts SET paused_at = NULL, paused_ms = paused_ms + ?, deadline_at = ? WHERE id = ?",
+        (int(gap.total_seconds() * 1000), deadline, att["id"]),
+    )
+
+
+def _end_early(conn, att: sqlite3.Row) -> None:
+    """Keep only the questions that have an answer; the rest are dropped, not scored as wrong."""
+    answered = {r["item_id"] for r in conn.execute(
+        "SELECT item_id FROM responses WHERE attempt_id = ? AND answered_at IS NOT NULL", (att["id"],))}
+    item_ids = [iid for iid in json.loads(att["item_ids"]) if iid in answered]
+    if not item_ids:
+        raise HTTPException(422, "answer at least one question before ending early")
+    conn.execute(
+        f"DELETE FROM responses WHERE attempt_id = ? AND item_id NOT IN ({','.join('?' * len(item_ids))})",
+        (att["id"], *item_ids),
+    )
+    conn.execute(
+        "UPDATE attempts SET item_ids = ?, total = ?, planned_total = ? WHERE id = ?",
+        (dumps(item_ids), len(item_ids), att["total"], att["id"]),
+    )
 
 
 def _submit(conn, att: sqlite3.Row, now: datetime) -> None:
@@ -197,6 +227,9 @@ def _summary(att: sqlite3.Row) -> dict:
         "exam": att["exam"],
         "startedAt": att["started_at"],
         "deadlineAt": att["deadline_at"],
+        "pausedAt": att["paused_at"],
+        "pausedMs": att["paused_ms"],
+        "plannedTotal": att["planned_total"],
         "submittedAt": att["submitted_at"],
         "score": att["score"],
         "total": att["total"],
@@ -300,6 +333,8 @@ def save_response(attempt_id: str, item_id: str, body: ResponseIn,
         raise HTTPException(409, "time is up; the attempt was submitted")
     if att["submitted_at"]:
         raise HTTPException(409, "attempt already submitted")
+    if att["paused_at"]:
+        raise HTTPException(409, "the exam is paused; resume it to keep answering")
     if item_id not in json.loads(att["item_ids"]):
         raise HTTPException(404, "item not in this attempt")
     item = load_items(conn, [item_id]).get(item_id)
@@ -342,12 +377,49 @@ def save_response(attempt_id: str, item_id: str, body: ResponseIn,
     return next(e for e in view["items"] if e["item"]["id"] == item_id)
 
 
+def _open_exam(conn, attempt_id: str, now: datetime) -> sqlite3.Row:
+    att = _get_attempt(conn, attempt_id)
+    if att["mode"] != "exam":
+        raise HTTPException(422, "only timed exams can be paused")
+    if _expired(att, now):
+        _submit(conn, att, now)
+        raise HTTPException(409, "time is up; the attempt was submitted")
+    if att["submitted_at"]:
+        raise HTTPException(409, "attempt already submitted")
+    return att
+
+
+@router.post("/{attempt_id}/pause")
+def pause_attempt(attempt_id: str, conn: sqlite3.Connection = Depends(get_conn)) -> dict:
+    conn.execute("BEGIN IMMEDIATE")
+    now = now_utc()
+    att = _open_exam(conn, attempt_id, now)
+    if att["paused_at"] is None:
+        conn.execute("UPDATE attempts SET paused_at = ? WHERE id = ?", (now.isoformat(), attempt_id))
+    return _view(conn, _get_attempt(conn, attempt_id))
+
+
+@router.post("/{attempt_id}/resume")
+def resume_attempt(attempt_id: str, conn: sqlite3.Connection = Depends(get_conn)) -> dict:
+    conn.execute("BEGIN IMMEDIATE")
+    now = now_utc()
+    _unpause(conn, _open_exam(conn, attempt_id, now), now)
+    return _view(conn, _get_attempt(conn, attempt_id))
+
+
 @router.post("/{attempt_id}/submit")
-def submit_attempt(attempt_id: str, conn: sqlite3.Connection = Depends(get_conn)) -> dict:
+def submit_attempt(attempt_id: str, early: bool = False, conn: sqlite3.Connection = Depends(get_conn)) -> dict:
+    """Grade the attempt. With early=true a timed exam keeps only the questions you answered."""
     conn.execute("BEGIN IMMEDIATE")  # a double-click must not grade (and log SRS reviews) twice
     att = _get_attempt(conn, attempt_id)
+    now = now_utc()
+    if not att["submitted_at"] and not _expired(att, now):
+        if early and att["mode"] == "exam":
+            _end_early(conn, att)
+        _unpause(conn, att, now)  # so the time taken leaves out the pause
+        att = _get_attempt(conn, attempt_id)
     if not att["submitted_at"]:
-        _submit(conn, att, now_utc())
+        _submit(conn, att, now)
         att = _get_attempt(conn, attempt_id)
     return _view(conn, att)
 

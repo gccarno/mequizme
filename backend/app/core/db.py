@@ -129,6 +129,9 @@ CREATE TABLE IF NOT EXISTS cloud_attempts (     -- attempt ids already pushed or
 _COLUMNS = {
     "reviews": {"uuid": "TEXT", "synced": "INTEGER NOT NULL DEFAULT 0", "device": "TEXT"},
     "srs_state": {"last_reviewed_at": "TEXT", "dirty": "INTEGER NOT NULL DEFAULT 0"},
+    # Timed exams: paused_at is set while paused, paused_ms totals past pauses, and
+    # planned_total keeps the original length of an exam ended early (total is then what was answered).
+    "attempts": {"paused_at": "TEXT", "paused_ms": "INTEGER NOT NULL DEFAULT 0", "planned_total": "INTEGER"},
 }
 
 

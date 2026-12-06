@@ -32,7 +32,8 @@ function Runner({ attempt }: { attempt: Attempt }) {
   const [index, setIndex] = useState(() => firstOpenIndex(attempt));
   const [drafts, setDrafts] = useState<Record<string, string[]>>({});
   const [sureness, setSureness] = useState<Record<string, Confidence>>({});
-  const [confirming, setConfirming] = useState(false);
+  // "submit": the normal end of an exam. "early": stop now and score only what's answered.
+  const [confirming, setConfirming] = useState<null | "submit" | "early">(null);
   const shownAt = useRef(Date.now());
 
   const entry = attempt.items[index];
@@ -43,6 +44,7 @@ function Runner({ attempt }: { attempt: Attempt }) {
   const revealed = !!entry.revealed;
   const multi = item.type === "mcq_multi";
   const isLast = index === attempt.items.length - 1;
+  const paused = !!attempt.pausedAt;
 
   useEffect(() => {
     shownAt.current = Date.now();
@@ -68,13 +70,30 @@ function Runner({ attempt }: { attempt: Attempt }) {
   });
 
   const submit = useMutation({
-    mutationFn: () => api.submit(attempt.id),
+    scope: { id: `attempt-${attempt.id}` }, // after any answer still being saved
+    mutationFn: (early: boolean) => api.submit(attempt.id, early),
     onSuccess: (a) => {
       qc.setQueryData(["attempt", attempt.id], a);
       qc.invalidateQueries({ queryKey: ["packs"] });
       qc.invalidateQueries({ queryKey: ["due-questions"] });
       qc.invalidateQueries({ queryKey: ["stats"] });
       navigate(`/attempt/${attempt.id}/review`, { replace: true });
+    },
+  });
+
+  const pause = useMutation({
+    scope: { id: `attempt-${attempt.id}` },
+    mutationFn: (stop: boolean) => (stop ? api.pause(attempt.id) : api.resume(attempt.id)),
+    onSuccess: (a) => qc.setQueryData(["attempt", attempt.id], a),
+    onError: () => qc.invalidateQueries({ queryKey: ["attempt", attempt.id] }),
+  });
+
+  const discard = useMutation({
+    mutationFn: () => api.deleteAttempt(attempt.id),
+    onSuccess: () => {
+      qc.removeQueries({ queryKey: ["attempt", attempt.id] });
+      qc.invalidateQueries({ queryKey: ["packs"] });
+      navigate("/", { replace: true });
     },
   });
 
@@ -119,9 +138,9 @@ function Runner({ attempt }: { attempt: Attempt }) {
   const flag = () => save.mutate({ itemId: item.id, body: { flagged: !entry.response?.flagged } });
 
   const primary = () => {
-    if (isExam) return isLast ? setConfirming(true) : go(index + 1);
+    if (isExam) return isLast ? setConfirming("submit") : go(index + 1);
     if (!revealed) return check();
-    return isLast ? submit.mutate() : go(index + 1);
+    return isLast ? submit.mutate(false) : go(index + 1);
   };
 
   // Keyboard: letters/numbers pick choices, Enter continues, F flags, arrows move (exam).
@@ -130,6 +149,7 @@ function Runner({ attempt }: { attempt: Attempt }) {
       const t = e.target as HTMLElement;
       // Typing a note or a correction must not pick answers or move on.
       if (["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (paused || confirming) return; // the dialog's own buttons handle keys
       const choices = item.choices ?? [];
       const key = e.key.toUpperCase();
       const byLetter = choices.find((c) => c.id === key);
@@ -171,14 +191,48 @@ function Runner({ attempt }: { attempt: Attempt }) {
           </p>
         </div>
         {isExam && attempt.deadlineAt && (
-          <Timer
-            deadline={attempt.deadlineAt}
-            serverTime={attempt.serverTime}
-            onExpire={() => qc.invalidateQueries({ queryKey: ["attempt", attempt.id] })}
-          />
+          <div className="runner-clock">
+            <Timer
+              deadline={attempt.deadlineAt}
+              serverTime={attempt.serverTime}
+              pausedAt={attempt.pausedAt}
+              onExpire={() => qc.invalidateQueries({ queryKey: ["attempt", attempt.id] })}
+            />
+            <div className="runner-clock-actions">
+              <button className="btn quiet" onClick={() => pause.mutate(true)} disabled={paused || pause.isPending}>
+                Pause
+              </button>
+              <button className="btn quiet" onClick={() => setConfirming("early")} disabled={submit.isPending}>
+                End early
+              </button>
+            </div>
+          </div>
         )}
       </header>
 
+      {paused && (
+        <div className="confirm" role="dialog" aria-modal="true" aria-labelledby="paused-title">
+          <div className="confirm-box">
+            <h2 id="paused-title">Exam paused</h2>
+            <p>
+              The clock has stopped and the questions are hidden until you resume. {answeredCount} of {attempt.total}{" "}
+              answered so far.
+            </p>
+            <div className="question-actions">
+              <button className="btn" onClick={() => setConfirming("early")}>
+                End early
+              </button>
+              <button className="btn primary" onClick={() => pause.mutate(false)} disabled={pause.isPending} autoFocus>
+                Resume
+              </button>
+            </div>
+            {pause.error && <p className="error">{pause.error.message}</p>}
+          </div>
+        </div>
+      )}
+
+      {/* Questions stay hidden while paused, so a pause can't buy thinking time. */}
+      {!paused && (
       <div className="runner-body">
         <nav className="sheet" aria-label="Questions">
           <p className="sheet-label">
@@ -286,8 +340,41 @@ function Runner({ attempt }: { attempt: Attempt }) {
           </p>
         </article>
       </div>
+      )}
 
-      {(confirming || (isExam && submit.isPending)) && (
+      {confirming === "early" && (
+        <div className="confirm" role="dialog" aria-modal="true" aria-labelledby="early-title">
+          <div className="confirm-box">
+            <h2 id="early-title">End the exam now?</h2>
+            {answeredCount > 0 ? (
+              <p>
+                Only the {answeredCount === 1 ? "question" : `${answeredCount} questions`} you answered will be scored
+                and reviewed. The {attempt.total - answeredCount} you haven't answered are dropped and won't count as
+                wrong.
+              </p>
+            ) : (
+              <p>You haven't answered any questions, so there's nothing to score. Ending now discards this exam.</p>
+            )}
+            <div className="question-actions">
+              <button className="btn" onClick={() => setConfirming(null)} autoFocus>
+                Keep working
+              </button>
+              {answeredCount > 0 ? (
+                <button className="btn primary" onClick={() => submit.mutate(true)} disabled={submit.isPending}>
+                  End and see results
+                </button>
+              ) : (
+                <button className="btn primary" onClick={() => discard.mutate()} disabled={discard.isPending}>
+                  Discard exam
+                </button>
+              )}
+            </div>
+            {(submit.error ?? discard.error) && <p className="error">{(submit.error ?? discard.error)!.message}</p>}
+          </div>
+        </div>
+      )}
+
+      {(confirming === "submit" || (isExam && submit.isPending && confirming !== "early")) && (
         <div className="confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
           <div className="confirm-box">
             <h2 id="confirm-title">Submit this exam?</h2>
@@ -298,10 +385,10 @@ function Runner({ attempt }: { attempt: Attempt }) {
               {flaggedCount > 0 && ` ${flaggedCount} ${flaggedCount === 1 ? "is" : "are"} flagged for review.`}
             </p>
             <div className="question-actions">
-              <button className="btn" onClick={() => setConfirming(false)} autoFocus>
+              <button className="btn" onClick={() => setConfirming(null)} autoFocus>
                 Keep working
               </button>
-              <button className="btn primary" onClick={() => submit.mutate()} disabled={submit.isPending}>
+              <button className="btn primary" onClick={() => submit.mutate(false)} disabled={submit.isPending}>
                 Submit exam
               </button>
             </div>
@@ -312,7 +399,7 @@ function Runner({ attempt }: { attempt: Attempt }) {
 
       {!isExam && (
         <p className="runner-foot">
-          <button className="link" onClick={() => submit.mutate()} disabled={submit.isPending}>
+          <button className="link" onClick={() => submit.mutate(false)} disabled={submit.isPending}>
             End practice now and see results
           </button>
         </p>

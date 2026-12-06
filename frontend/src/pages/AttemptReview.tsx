@@ -75,7 +75,8 @@ function Review({ attempt }: { attempt: Attempt }) {
   const shown = { all: attempt.items, missed, flagged, lucky, sureWrong, reported }[filter];
   const reading = useMemo(() => missedResources(attempt), [attempt]);
   const score = attempt.score ?? 0;
-  const took = new Date(attempt.submittedAt!).getTime() - new Date(attempt.startedAt).getTime();
+  const took =
+    new Date(attempt.submittedAt!).getTime() - new Date(attempt.startedAt).getTime() - (attempt.pausedMs ?? 0);
   const topics = useMemo(() => topicBreakdown(attempt), [attempt]);
 
   return (
@@ -89,6 +90,12 @@ function Review({ attempt }: { attempt: Attempt }) {
           ({percent(score, attempt.total)}%) in {formatDuration(took)}
           {attempt.mode === "exam" ? ", timed" : ", practice"}.
         </p>
+        {attempt.plannedTotal != null && (
+          <p className="muted note">
+            Ended early after {attempt.total} of {attempt.plannedTotal} questions. Only the ones you answered are
+            scored and shown here.
+          </p>
+        )}
         <div className="question-actions">
           {missed.length > 0 && (
             <button

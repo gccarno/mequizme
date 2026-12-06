@@ -85,6 +85,11 @@ export interface AttemptSummary {
   exam: string | null;
   startedAt: string;
   deadlineAt: string | null;
+  /** Set while a timed exam is paused. */
+  pausedAt?: string | null;
+  pausedMs?: number;
+  /** The exam's original length when it was ended early; total is then the questions answered. */
+  plannedTotal?: number | null;
   submittedAt: string | null;
   score: number | null;
   total: number;
@@ -276,7 +281,10 @@ export const api = {
       method: "PUT",
       body: JSON.stringify(body),
     }),
-  submit: (attemptId: string) => request<Attempt>(`/api/attempts/${attemptId}/submit`, { method: "POST" }),
+  submit: (attemptId: string, early = false) =>
+    request<Attempt>(`/api/attempts/${attemptId}/submit${early ? "?early=true" : ""}`, { method: "POST" }),
+  pause: (attemptId: string) => request<Attempt>(`/api/attempts/${attemptId}/pause`, { method: "POST" }),
+  resume: (attemptId: string) => request<Attempt>(`/api/attempts/${attemptId}/resume`, { method: "POST" }),
   deleteAttempt: (attemptId: string) => request<void>(`/api/attempts/${attemptId}`, { method: "DELETE" }),
   studyQueue: (params: { packId?: string; exam?: string }) =>
     request<StudyQueue>(`/api/study/queue${qs(params)}`),

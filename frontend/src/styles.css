@@ -167,6 +167,9 @@ pre code { background: none; padding: 0; }
 .timer-label { color: var(--graphite); font-size: var(--t-sm); }
 .timer.is-low { border-color: var(--flag); color: var(--flag); }
 .timer.is-critical { border-color: var(--miss); color: var(--miss); }
+.runner-clock { display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; flex-shrink: 0; }
+.runner-clock-actions { display: flex; gap: 0.25rem; }
+.runner-clock-actions .btn { padding: 0.25rem 0.6rem; font-size: var(--t-sm); }
 
 /* The answer sheet navigator: numbered bubbles in a grid, filled as you answer. */
 .sheet { position: sticky; top: 1rem; }

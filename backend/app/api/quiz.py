@@ -14,7 +14,8 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from app.api.deps import get_conn, load_items, topic_names
-from app.core.analytics import build_drill, exam_context
+from app.api.questions import notes_for
+from app.core.analytics import build_drill, by_item, exam_context, load_observations
 from app.core.db import dumps
 from app.core.grading import grade, is_gradable
 from app.core.scheduler import now_utc, record_review
@@ -37,6 +38,7 @@ class AttemptCreate(BaseModel):
     shuffle: bool | None = None
     name: str | None = None
     drill: bool = False  # with exam: target the weakest topics (or `topics`) and due reviews
+    pool: Literal["all", "unseen", "missed"] = "all"  # with exam: never answered, or wrong last time
     seed: int | None = None  # deterministic draws for tests
 
 
@@ -121,6 +123,10 @@ def select_items(conn, req: AttemptCreate) -> tuple[list[str], str, int | None, 
         items = _gradable_rows(conn, "pack_id IN (SELECT id FROM packs WHERE exam = ?)", (req.exam,))
         if req.topics:
             items = [it for it in items if set(it.get("topics", [])) & set(req.topics)]
+        if req.pool != "all":
+            history = by_item(load_observations(conn, {it["id"] for it in items}))
+            keep = (lambda hs: not hs) if req.pool == "unseen" else (lambda hs: bool(hs) and not hs[0].correct)
+            items = [it for it in items if keep(history.get(it["id"]))]
         names = topic_names(conn, {r["id"] for r in conn.execute("SELECT id FROM packs WHERE exam = ?", (req.exam,))})
         topics = [{"id": t, "name": n} for t, n in names.items()]
         weights = {}
@@ -143,7 +149,7 @@ def select_items(conn, req: AttemptCreate) -> tuple[list[str], str, int | None, 
     if req.count and len(items) > req.count:
         items = items[: req.count]
     if not items:
-        raise HTTPException(422, "no gradable questions match")
+        raise HTTPException(422, "no questions match those choices")
     return [it["id"] for it in items], req.name or name, limit, shuffle
 
 
@@ -157,10 +163,43 @@ def _get_attempt(conn, attempt_id: str) -> sqlite3.Row:
 
 
 def _expired(att: sqlite3.Row, now: datetime) -> bool:
-    return bool(att["deadline_at"]) and att["submitted_at"] is None and now >= datetime.fromisoformat(att["deadline_at"])
+    return (bool(att["deadline_at"]) and att["submitted_at"] is None and att["paused_at"] is None
+            and now >= datetime.fromisoformat(att["deadline_at"]))
+
+
+def _unpause(conn, att: sqlite3.Row, now: datetime) -> None:
+    """End a pause: push the deadline back by the time spent paused."""
+    if att["paused_at"] is None:
+        return
+    gap = now - datetime.fromisoformat(att["paused_at"])
+    deadline = (datetime.fromisoformat(att["deadline_at"]) + gap).isoformat() if att["deadline_at"] else None
+    conn.execute(
+        "UPDATE attempts SET paused_at = NULL, paused_ms = paused_ms + ?, deadline_at = ? WHERE id = ?",
+        (int(gap.total_seconds() * 1000), deadline, att["id"]),
+    )
+
+
+def _end_early(conn, att: sqlite3.Row) -> None:
+    """Keep only the questions that have an answer; the rest are dropped, not scored as wrong."""
+    answered = {r["item_id"] for r in conn.execute(
+        "SELECT item_id FROM responses WHERE attempt_id = ? AND answered_at IS NOT NULL", (att["id"],))}
+    item_ids = [iid for iid in json.loads(att["item_ids"]) if iid in answered]
+    if not item_ids:
+        raise HTTPException(422, "answer at least one question before ending early")
+    conn.execute(
+        f"DELETE FROM responses WHERE attempt_id = ? AND item_id NOT IN ({','.join('?' * len(item_ids))})",
+        (att["id"], *item_ids),
+    )
+    conn.execute(
+        "UPDATE attempts SET item_ids = ?, total = ?, planned_total = ? WHERE id = ?",
+        (dumps(item_ids), len(item_ids), att["total"], att["id"]),
+    )
 
 
 def _submit(conn, att: sqlite3.Row, now: datetime) -> None:
+    # An exam left open past its deadline ended at the deadline, however much later we notice.
+    # Its reviews are still dated now, so they can't land before a later review of the same item.
+    ended = min(now, datetime.fromisoformat(att["deadline_at"])) if att["deadline_at"] else now
     item_ids = json.loads(att["item_ids"])
     items = load_items(conn, item_ids)
     responses = {
@@ -177,7 +216,7 @@ def _submit(conn, att: sqlite3.Row, now: datetime) -> None:
             rating = 1 if not correct else 2 if (r and r["confidence"] == 1) else 3
             record_review(conn, iid, rating, "quiz", now)
     conn.execute(
-        "UPDATE attempts SET submitted_at = ?, score = ? WHERE id = ?", (now.isoformat(), score, att["id"])
+        "UPDATE attempts SET submitted_at = ?, score = ? WHERE id = ?", (ended.isoformat(), score, att["id"])
     )
 
 
@@ -191,6 +230,9 @@ def _summary(att: sqlite3.Row) -> dict:
         "exam": att["exam"],
         "startedAt": att["started_at"],
         "deadlineAt": att["deadline_at"],
+        "pausedAt": att["paused_at"],
+        "pausedMs": att["paused_ms"],
+        "plannedTotal": att["planned_total"],
         "submittedAt": att["submitted_at"],
         "score": att["score"],
         "total": att["total"],
@@ -224,9 +266,14 @@ def _view(conn, att: sqlite3.Row) -> dict:
             out_items.append({"item": {"id": iid, "missing": True}, "response": _response_dict(r, submitted)})
             continue
         reveal = submitted or (att["mode"] == "practice" and r is not None and r["answered_at"] is not None)
+        # How many to pick is part of the question, like on the real exam, so it isn't hidden with the key.
+        choose = {"chooseCount": len(item["answer"]["choiceIds"])} if item["type"] == "mcq_multi" else {}
         if not reveal:
             item = {k: v for k, v in item.items() if k not in HIDDEN_FIELDS}
-        out_items.append({"item": item, "revealed": reveal, "response": _response_dict(r, reveal)})
+        out_items.append({"item": item, "revealed": reveal, "response": _response_dict(r, reveal), **choose})
+    notes = notes_for(conn, item_ids)
+    for e in out_items:
+        e["notes"] = notes.get(e["item"]["id"], [])
     pack_ids = {it["packId"] for it in items.values()}
     return {
         **_summary(att),
@@ -291,6 +338,8 @@ def save_response(attempt_id: str, item_id: str, body: ResponseIn,
         raise HTTPException(409, "time is up; the attempt was submitted")
     if att["submitted_at"]:
         raise HTTPException(409, "attempt already submitted")
+    if att["paused_at"]:
+        raise HTTPException(409, "the exam is paused; resume it to keep answering")
     if item_id not in json.loads(att["item_ids"]):
         raise HTTPException(404, "item not in this attempt")
     item = load_items(conn, [item_id]).get(item_id)
@@ -333,12 +382,49 @@ def save_response(attempt_id: str, item_id: str, body: ResponseIn,
     return next(e for e in view["items"] if e["item"]["id"] == item_id)
 
 
+def _open_exam(conn, attempt_id: str, now: datetime) -> sqlite3.Row:
+    att = _get_attempt(conn, attempt_id)
+    if att["mode"] != "exam":
+        raise HTTPException(422, "only timed exams can be paused")
+    if _expired(att, now):
+        _submit(conn, att, now)
+        raise HTTPException(409, "time is up; the attempt was submitted")
+    if att["submitted_at"]:
+        raise HTTPException(409, "attempt already submitted")
+    return att
+
+
+@router.post("/{attempt_id}/pause")
+def pause_attempt(attempt_id: str, conn: sqlite3.Connection = Depends(get_conn)) -> dict:
+    conn.execute("BEGIN IMMEDIATE")
+    now = now_utc()
+    att = _open_exam(conn, attempt_id, now)
+    if att["paused_at"] is None:
+        conn.execute("UPDATE attempts SET paused_at = ? WHERE id = ?", (now.isoformat(), attempt_id))
+    return _view(conn, _get_attempt(conn, attempt_id))
+
+
+@router.post("/{attempt_id}/resume")
+def resume_attempt(attempt_id: str, conn: sqlite3.Connection = Depends(get_conn)) -> dict:
+    conn.execute("BEGIN IMMEDIATE")
+    now = now_utc()
+    _unpause(conn, _open_exam(conn, attempt_id, now), now)
+    return _view(conn, _get_attempt(conn, attempt_id))
+
+
 @router.post("/{attempt_id}/submit")
-def submit_attempt(attempt_id: str, conn: sqlite3.Connection = Depends(get_conn)) -> dict:
+def submit_attempt(attempt_id: str, early: bool = False, conn: sqlite3.Connection = Depends(get_conn)) -> dict:
+    """Grade the attempt. With early=true a timed exam keeps only the questions you answered."""
     conn.execute("BEGIN IMMEDIATE")  # a double-click must not grade (and log SRS reviews) twice
     att = _get_attempt(conn, attempt_id)
+    now = now_utc()
+    if not att["submitted_at"] and not _expired(att, now):
+        if early and att["mode"] == "exam":
+            _end_early(conn, att)
+        _unpause(conn, att, now)  # so the time taken leaves out the pause
+        att = _get_attempt(conn, attempt_id)
     if not att["submitted_at"]:
-        _submit(conn, att, now_utc())
+        _submit(conn, att, now)
         att = _get_attempt(conn, attempt_id)
     return _view(conn, att)
 

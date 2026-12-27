@@ -84,22 +84,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:21:28Z",
-        "notes": "Exam guide objective 1.1: Identify the best practices of an MLOps strategy."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:21:28Z",
-      "updatedAt": "2026-11-25T01:21:28Z"
+      "updatedAt": "2026-12-03T01:57:38Z"
     },
     {
       "id": "63b112b2-16b1-5cce-ab5e-f51fbd6915af",
@@ -150,22 +137,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:21:28Z",
-        "notes": "Exam guide objective 1.1: Identify the best practices of an MLOps strategy."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:21:28Z",
-      "updatedAt": "2026-11-25T01:21:28Z"
+      "updatedAt": "2026-12-03T02:31:22Z"
     },
     {
       "id": "7046ca53-dbd2-5d61-83f0-f67cd7e85b26",
@@ -216,22 +190,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:21:27Z",
-        "notes": "Exam guide objective 1.2: Identify the advantages of using ML runtimes."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:21:27Z",
-      "updatedAt": "2026-11-25T01:21:27Z"
+      "updatedAt": "2026-12-04T02:16:54Z"
     },
     {
       "id": "57b9a7fc-9ce5-54fe-b30a-30cff6d47dc9",
@@ -282,22 +243,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:21:27Z",
-        "notes": "Exam guide objective 1.2: Identify the advantages of using ML runtimes."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:21:27Z",
-      "updatedAt": "2026-11-25T01:21:27Z"
+      "updatedAt": "2026-12-04T02:21:20Z"
     },
     {
       "id": "af274e3a-e13a-5045-ad6f-ab14168a4252",
@@ -348,22 +296,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:21:28Z",
-        "notes": "Exam guide objective 1.3: Identify how AutoML facilitates model/feature selection."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:21:28Z",
-      "updatedAt": "2026-11-25T01:21:28Z"
+      "updatedAt": "2026-12-04T02:23:48Z"
     },
     {
       "id": "16d11870-05a8-51a2-9576-6b19430a0745",
@@ -414,22 +349,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:21:28Z",
-        "notes": "Exam guide objective 1.3: Identify how AutoML facilitates model/feature selection."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:21:28Z",
-      "updatedAt": "2026-11-25T01:21:28Z"
+      "updatedAt": "2026-12-04T02:24:39Z"
     },
     {
       "id": "297c0e1d-c757-5e4b-8c41-cb0766079295",
@@ -480,22 +402,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:21:27Z",
-        "notes": "Exam guide objective 1.4: Identify the advantages AutoML brings to the model development process."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:21:27Z",
-      "updatedAt": "2026-11-25T01:21:27Z"
+      "updatedAt": "2026-12-04T02:26:47Z"
     },
     {
       "id": "7b358e94-45ac-5573-9cae-77e294e3e38c",
@@ -546,22 +455,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:21:27Z",
-        "notes": "Exam guide objective 1.4: Identify the advantages AutoML brings to the model development process."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:21:27Z",
-      "updatedAt": "2026-11-25T01:21:27Z"
+      "updatedAt": "2026-12-04T02:28:20Z"
     },
     {
       "id": "e942de10-2202-5dc0-b60f-f02dfb0b3781",
@@ -617,22 +513,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:21:43Z",
-        "notes": "Exam guide objective 1.5: Identify the benefits of creating feature store tables at the account level in Unity Catalog vs at the workspace level."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:21:43Z",
-      "updatedAt": "2026-11-25T01:21:43Z"
+      "updatedAt": "2026-12-04T02:35:06Z"
     },
     {
       "id": "03e704a7-ea98-5cc0-8f5c-3112ffc91d1e",
@@ -683,22 +566,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:21:43Z",
-        "notes": "Exam guide objective 1.5: Identify the benefits of creating feature store tables at the account level in Unity Catalog vs at the workspace level."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:21:43Z",
-      "updatedAt": "2026-11-25T01:21:43Z"
+      "updatedAt": "2026-12-05T01:30:57Z"
     },
     {
       "id": "986af15e-03c8-5e6f-8f17-9eacbee3e2d4",
@@ -749,22 +619,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:21:37Z",
-        "notes": "Exam guide objective 1.6: Create a feature store table in Unity Catalog."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:21:37Z",
-      "updatedAt": "2026-11-25T01:21:37Z"
+      "updatedAt": "2026-12-05T01:32:16Z"
     },
     {
       "id": "8155b2f3-39a3-50fe-a15e-07aaefaf8b8e",
@@ -815,22 +672,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:21:37Z",
-        "notes": "Exam guide objective 1.6: Create a feature store table in Unity Catalog."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:21:37Z",
-      "updatedAt": "2026-11-25T01:21:37Z"
+      "updatedAt": "2026-12-05T01:40:51Z"
     },
     {
       "id": "87da20e1-2d47-558f-bbc9-86c403e6420d",
@@ -881,22 +725,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:21:45Z",
-        "notes": "Exam guide objective 1.7: Write data to a feature store table."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:21:45Z",
-      "updatedAt": "2026-11-25T01:21:45Z"
+      "updatedAt": "2026-12-05T01:42:05Z"
     },
     {
       "id": "d16d370a-e275-59ff-b1fa-13842740b13e",
@@ -947,22 +778,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:21:45Z",
-        "notes": "Exam guide objective 1.7: Write data to a feature store table."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:21:45Z",
-      "updatedAt": "2026-11-25T01:21:45Z"
+      "updatedAt": "2026-12-05T18:49:05Z"
     },
     {
       "id": "a3f5680e-a72c-57c1-9db4-296f22ffa64c",
@@ -1013,22 +831,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:21:38Z",
-        "notes": "Exam guide objective 1.8: Train a model with features from a feature store table."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:21:38Z",
-      "updatedAt": "2026-11-25T01:21:38Z"
+      "updatedAt": "2026-12-06T15:49:37Z"
     },
     {
       "id": "4372a16d-e5e4-5e40-b32b-54b30f42137c",
@@ -1079,22 +884,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:21:38Z",
-        "notes": "Exam guide objective 1.8: Train a model with features from a feature store table."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:21:38Z",
-      "updatedAt": "2026-11-25T01:21:38Z"
+      "updatedAt": "2026-12-06T15:49:38Z"
     },
     {
       "id": "745d2c00-f09f-5a45-b90e-a8cf778e61f2",
@@ -1145,22 +937,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:21:48Z",
-        "notes": "Exam guide objective 1.9: Score a model using features from a feature store table."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:21:48Z",
-      "updatedAt": "2026-11-25T01:21:48Z"
+      "updatedAt": "2026-12-06T15:49:39Z"
     },
     {
       "id": "c928928a-fcdc-5a88-8697-eed4d204cd17",
@@ -1211,22 +990,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:21:48Z",
-        "notes": "Exam guide objective 1.9: Score a model using features from a feature store table."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:21:48Z",
-      "updatedAt": "2026-11-25T01:21:48Z"
+      "updatedAt": "2026-12-06T15:49:39Z"
     },
     {
       "id": "249a6999-05f8-5c76-9442-89f7538b7829",
@@ -1277,22 +1043,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:21:48Z",
-        "notes": "Exam guide objective 1.10: Describe the differences between online and offline feature tables."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:21:48Z",
-      "updatedAt": "2026-11-25T01:21:48Z"
+      "updatedAt": "2026-12-06T15:49:40Z"
     },
     {
       "id": "f082d31c-a167-5d63-9c18-7b5dc7b347d0",
@@ -1343,22 +1096,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:21:48Z",
-        "notes": "Exam guide objective 1.10: Describe the differences between online and offline feature tables."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:21:48Z",
-      "updatedAt": "2026-11-25T01:21:48Z"
+      "updatedAt": "2026-12-06T15:49:40Z"
     },
     {
       "id": "09df5d99-a19e-5be8-b388-3416b14e731c",
@@ -1409,22 +1149,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:21:59Z",
-        "notes": "Exam guide objective 1.11: Identify the best run using the MLflow Client API."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:21:59Z",
-      "updatedAt": "2026-11-25T01:21:59Z"
+      "updatedAt": "2026-12-06T15:49:41Z"
     },
     {
       "id": "72e8fa63-095e-5009-b981-3e484102dafa",
@@ -1475,22 +1202,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:21:59Z",
-        "notes": "Exam guide objective 1.11: Identify the best run using the MLflow Client API."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:21:59Z",
-      "updatedAt": "2026-11-25T01:21:59Z"
+      "updatedAt": "2026-12-06T15:49:41Z"
     },
     {
       "id": "49aff9b3-0a73-5097-8cec-066c4a68b857",
@@ -1535,22 +1249,9 @@
       "difficulty": 2,
       "resources": [],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:00Z",
-        "notes": "Exam guide objective 1.12: Manually log metrics, artifacts, and models in an MLflow Run."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:00Z",
-      "updatedAt": "2026-11-25T01:22:00Z"
+      "updatedAt": "2026-12-06T15:49:41Z"
     },
     {
       "id": "b1838da1-7f5d-5dc0-9d71-9134b4a906d6",
@@ -1595,22 +1296,9 @@
       "difficulty": 3,
       "resources": [],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:00Z",
-        "notes": "Exam guide objective 1.12: Manually log metrics, artifacts, and models in an MLflow Run."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:00Z",
-      "updatedAt": "2026-11-25T01:22:00Z"
+      "updatedAt": "2026-12-06T15:49:42Z"
     },
     {
       "id": "7150f311-f561-5c2f-9a28-e4367dedf856",
@@ -1661,22 +1349,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:21:56Z",
-        "notes": "Exam guide objective 1.13: Identify information available in the MLflow UI."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:21:56Z",
-      "updatedAt": "2026-11-25T01:21:56Z"
+      "updatedAt": "2026-12-06T15:49:44Z"
     },
     {
       "id": "46edd15d-a31f-5dd5-8348-282448e772e1",
@@ -1727,22 +1402,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:21:56Z",
-        "notes": "Exam guide objective 1.13: Identify information available in the MLflow UI."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:21:56Z",
-      "updatedAt": "2026-11-25T01:21:56Z"
+      "updatedAt": "2026-12-06T15:49:44Z"
     },
     {
       "id": "e8a9e53a-f2e6-5755-aaec-94a5bca3f7c1",
@@ -1793,22 +1455,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:09Z",
-        "notes": "Exam guide objective 1.14: Register a model using the MLflow Client API in the Unity Catalog registry."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:09Z",
-      "updatedAt": "2026-11-25T01:22:09Z"
+      "updatedAt": "2026-12-06T15:49:45Z"
     },
     {
       "id": "efed9322-04f7-52f3-84bb-c8cda03d6b52",
@@ -1859,22 +1508,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:09Z",
-        "notes": "Exam guide objective 1.14: Register a model using the MLflow Client API in the Unity Catalog registry."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:09Z",
-      "updatedAt": "2026-11-25T01:22:09Z"
+      "updatedAt": "2026-12-06T15:49:45Z"
     },
     {
       "id": "1095040f-0dfb-5c5b-b93c-ab5188316745",
@@ -1925,22 +1561,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:08Z",
-        "notes": "Exam guide objective 1.15: Identify benefits of registering models in the Unity Catalog registry over the workspace registry."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:08Z",
-      "updatedAt": "2026-11-25T01:22:08Z"
+      "updatedAt": "2026-12-06T15:49:45Z"
     },
     {
       "id": "73c96493-ce19-5721-8507-b326b9fa82eb",
@@ -1991,22 +1614,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:08Z",
-        "notes": "Exam guide objective 1.15: Identify benefits of registering models in the Unity Catalog registry over the workspace registry."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:08Z",
-      "updatedAt": "2026-11-25T01:22:08Z"
+      "updatedAt": "2026-12-06T15:49:45Z"
     },
     {
       "id": "5ac4b3e1-55d7-500f-ba8f-6fed074cd627",
@@ -2057,22 +1667,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:10Z",
-        "notes": "Exam guide objective 1.16: Identify scenarios where promoting code is preferred over promoting models and vice versa."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:10Z",
-      "updatedAt": "2026-11-25T01:22:10Z"
+      "updatedAt": "2026-12-06T15:49:46Z"
     },
     {
       "id": "386398f5-e2d3-534f-accc-7ed8464b5caf",
@@ -2123,22 +1720,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:10Z",
-        "notes": "Exam guide objective 1.16: Identify scenarios where promoting code is preferred over promoting models and vice versa."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:10Z",
-      "updatedAt": "2026-11-25T01:22:10Z"
+      "updatedAt": "2026-12-06T15:49:46Z"
     },
     {
       "id": "cb9b4393-c8ad-52a5-8772-15537be47022",
@@ -2194,22 +1778,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:14Z",
-        "notes": "Exam guide objective 1.17: Set or remove a tag for a model."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:14Z",
-      "updatedAt": "2026-11-25T01:22:14Z"
+      "updatedAt": "2026-12-06T15:49:46Z"
     },
     {
       "id": "efe04f49-d0b3-5e7e-970f-41a8c986cc52",
@@ -2260,22 +1831,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:14Z",
-        "notes": "Exam guide objective 1.17: Set or remove a tag for a model."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:14Z",
-      "updatedAt": "2026-11-25T01:22:14Z"
+      "updatedAt": "2026-12-06T15:49:47Z"
     },
     {
       "id": "efe28c97-c765-5617-9228-75bdd5955620",
@@ -2326,22 +1884,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:26Z",
-        "notes": "Exam guide objective 1.18: Promote a challenger model to a champion model using aliases."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:26Z",
-      "updatedAt": "2026-11-25T01:22:26Z"
+      "updatedAt": "2026-12-06T15:49:47Z"
     },
     {
       "id": "f61819e1-1148-5744-adb5-3a31845353b9",
@@ -2392,22 +1937,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:26Z",
-        "notes": "Exam guide objective 1.18: Promote a challenger model to a champion model using aliases."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:26Z",
-      "updatedAt": "2026-11-25T01:22:26Z"
+      "updatedAt": "2026-12-06T15:49:47Z"
     },
     {
       "id": "62f6d901-39f9-53ae-a180-dab7752bf98c",
@@ -2458,22 +1990,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:28Z",
-        "notes": "Exam guide objective 2.1: Compute summary statistics on a Spark DataFrame using .summary() or dbutils data summaries."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:28Z",
-      "updatedAt": "2026-11-25T01:22:28Z"
+      "updatedAt": "2026-12-06T15:49:48Z"
     },
     {
       "id": "9217ab5d-9ea6-54b6-9d94-1c6b7bf3b39d",
@@ -2524,22 +2043,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:28Z",
-        "notes": "Exam guide objective 2.1: Compute summary statistics on a Spark DataFrame using .summary() or dbutils data summaries."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:28Z",
-      "updatedAt": "2026-11-25T01:22:28Z"
+      "updatedAt": "2026-12-06T15:49:48Z"
     },
     {
       "id": "4a6d06ee-451b-5777-a04f-6824c3cb7ee4",
@@ -2590,22 +2096,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:30Z",
-        "notes": "Exam guide objective 2.2: Remove outliers from a Spark DataFrame based on standard deviation or IQR."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:30Z",
-      "updatedAt": "2026-11-25T01:22:30Z"
+      "updatedAt": "2026-12-06T15:49:48Z"
     },
     {
       "id": "d89a1176-3a32-5ee8-877b-666d62f48404",
@@ -2656,22 +2149,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:30Z",
-        "notes": "Exam guide objective 2.2: Remove outliers from a Spark DataFrame based on standard deviation or IQR."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:30Z",
-      "updatedAt": "2026-11-25T01:22:30Z"
+      "updatedAt": "2026-12-06T15:49:57Z"
     },
     {
       "id": "7cb11c80-c870-5b96-a87d-b2ee88da8403",
@@ -2722,22 +2202,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:24Z",
-        "notes": "Exam guide objective 2.3: Create visualizations for categorical or continuous features."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:24Z",
-      "updatedAt": "2026-11-25T01:22:24Z"
+      "updatedAt": "2026-12-06T15:50:03Z"
     },
     {
       "id": "6d392e1b-ed30-5287-b73b-32cfe76bf565",
@@ -2788,22 +2255,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:24Z",
-        "notes": "Exam guide objective 2.3: Create visualizations for categorical or continuous features."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:24Z",
-      "updatedAt": "2026-11-25T01:22:24Z"
+      "updatedAt": "2026-12-06T15:50:07Z"
     },
     {
       "id": "0aaf787f-6a43-5750-9ea4-f58a681afe33",
@@ -2854,22 +2308,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:42Z",
-        "notes": "Exam guide objective 2.4: Compare two categorical or two continuous features using the appropriate method."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:42Z",
-      "updatedAt": "2026-11-25T01:22:42Z"
+      "updatedAt": "2026-12-06T15:50:10Z"
     },
     {
       "id": "91182c51-581a-58d0-a465-816bfda08c43",
@@ -2920,22 +2361,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:42Z",
-        "notes": "Exam guide objective 2.4: Compare two categorical or two continuous features using the appropriate method."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:42Z",
-      "updatedAt": "2026-11-25T01:22:42Z"
+      "updatedAt": "2026-12-06T15:50:11Z"
     },
     {
       "id": "c9727a02-a39d-5e99-ad7e-4b4dc2a69e25",
@@ -2986,22 +2414,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:36Z",
-        "notes": "Exam guide objective 2.5: Compare and contrast imputing missing values with the mean or median or mode value."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:36Z",
-      "updatedAt": "2026-11-25T01:22:36Z"
+      "updatedAt": "2026-12-06T15:50:11Z"
     },
     {
       "id": "70a83603-4f92-57da-ba17-4d50db93fa55",
@@ -3052,22 +2467,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:36Z",
-        "notes": "Exam guide objective 2.5: Compare and contrast imputing missing values with the mean or median or mode value."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:36Z",
-      "updatedAt": "2026-11-25T01:22:36Z"
+      "updatedAt": "2026-12-06T15:50:11Z"
     },
     {
       "id": "b21835b5-ebe0-5088-9c79-cd3cf28e0e1a",
@@ -3118,22 +2520,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:46Z",
-        "notes": "Exam guide objective 2.6: Impute missing values with the mode, mean, or median value."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:46Z",
-      "updatedAt": "2026-11-25T01:22:46Z"
+      "updatedAt": "2026-12-06T15:50:11Z"
     },
     {
       "id": "07d67ddd-17ed-5db2-a18c-ee46e74d253c",
@@ -3184,22 +2573,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:46Z",
-        "notes": "Exam guide objective 2.6: Impute missing values with the mode, mean, or median value."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:46Z",
-      "updatedAt": "2026-11-25T01:22:46Z"
+      "updatedAt": "2026-12-06T15:50:11Z"
     },
     {
       "id": "c7090d38-21da-5837-8a83-1d328f99fc35",
@@ -3250,22 +2626,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:47Z",
-        "notes": "Exam guide objective 2.7: Use one-hot encoding for categorical features."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:47Z",
-      "updatedAt": "2026-11-25T01:22:47Z"
+      "updatedAt": "2026-12-06T15:50:11Z"
     },
     {
       "id": "605343ef-722f-511c-ba21-fe76b960b561",
@@ -3316,22 +2679,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:47Z",
-        "notes": "Exam guide objective 2.7: Use one-hot encoding for categorical features."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:47Z",
-      "updatedAt": "2026-11-25T01:22:47Z"
+      "updatedAt": "2026-12-06T15:50:12Z"
     },
     {
       "id": "6b4833fb-e462-594f-ad3c-319ca5315db6",
@@ -3382,22 +2732,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:48Z",
-        "notes": "Exam guide objective 2.8: Identify and explain the model types or data sets for which one-hot encoding is or is not appropriate."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:48Z",
-      "updatedAt": "2026-11-25T01:22:48Z"
+      "updatedAt": "2026-12-06T15:50:12Z"
     },
     {
       "id": "228193dd-9d8d-5a35-bd41-e78cf8e7a3c4",
@@ -3448,22 +2785,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:48Z",
-        "notes": "Exam guide objective 2.8: Identify and explain the model types or data sets for which one-hot encoding is or is not appropriate."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:48Z",
-      "updatedAt": "2026-11-25T01:22:48Z"
+      "updatedAt": "2026-12-06T15:50:12Z"
     },
     {
       "id": "8e4ea93d-7f3e-5fc0-bf02-81e5e32892a9",
@@ -3514,22 +2838,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:52Z",
-        "notes": "Exam guide objective 2.9: Identify scenarios where log scale transformation is appropriate."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:52Z",
-      "updatedAt": "2026-11-25T01:22:52Z"
+      "updatedAt": "2026-12-06T15:50:12Z"
     },
     {
       "id": "91a9722a-6a8e-5db9-b811-e9164cfea68e",
@@ -3574,22 +2885,9 @@
       "difficulty": 3,
       "resources": [],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:52Z",
-        "notes": "Exam guide objective 2.9: Identify scenarios where log scale transformation is appropriate."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:52Z",
-      "updatedAt": "2026-11-25T01:22:52Z"
+      "updatedAt": "2026-12-06T15:50:12Z"
     },
     {
       "id": "dfa06ad3-0dca-5dfb-a0e0-7193da492714",
@@ -3640,22 +2938,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:56Z",
-        "notes": "Exam guide objective 3.1: Use ML foundations to select the appropriate algorithm for a given model scenario."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:56Z",
-      "updatedAt": "2026-11-25T01:22:56Z"
+      "updatedAt": "2026-12-06T15:50:12Z"
     },
     {
       "id": "c3edd45b-ee05-5b58-8a39-9c012785db2a",
@@ -3706,22 +2991,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:56Z",
-        "notes": "Exam guide objective 3.1: Use ML foundations to select the appropriate algorithm for a given model scenario."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:56Z",
-      "updatedAt": "2026-11-25T01:22:56Z"
+      "updatedAt": "2026-12-06T15:50:13Z"
     },
     {
       "id": "cbea370d-a58b-503f-9399-8c3801a5fd5b",
@@ -3772,22 +3044,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:59Z",
-        "notes": "Exam guide objective 3.2: Identify methods to mitigate data imbalance in training data."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:59Z",
-      "updatedAt": "2026-11-25T01:22:59Z"
+      "updatedAt": "2026-12-06T15:50:13Z"
     },
     {
       "id": "c00b4f02-fd10-5e5f-aba6-00fa70444231",
@@ -3832,22 +3091,9 @@
       "difficulty": 3,
       "resources": [],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:59Z",
-        "notes": "Exam guide objective 3.2: Identify methods to mitigate data imbalance in training data."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:59Z",
-      "updatedAt": "2026-11-25T01:22:59Z"
+      "updatedAt": "2026-12-06T15:50:13Z"
     },
     {
       "id": "cd3aaaf9-7ede-5ffa-b9e2-39a38949f3b8",
@@ -3898,22 +3144,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:59Z",
-        "notes": "Exam guide objective 3.3: Compare estimators and transformers."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:59Z",
-      "updatedAt": "2026-11-25T01:22:59Z"
+      "updatedAt": "2026-12-06T15:50:13Z"
     },
     {
       "id": "973f73c0-1e64-53cc-9378-6df96ad5be41",
@@ -3964,22 +3197,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:22:59Z",
-        "notes": "Exam guide objective 3.3: Compare estimators and transformers."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:22:59Z",
-      "updatedAt": "2026-11-25T01:22:59Z"
+      "updatedAt": "2026-12-06T15:50:13Z"
     },
     {
       "id": "ce9d2a4c-07a7-5ac7-82cb-2fbe0e5ed61a",
@@ -4030,22 +3250,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:23:04Z",
-        "notes": "Exam guide objective 3.4: Develop a training pipeline."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:23:04Z",
-      "updatedAt": "2026-11-25T01:23:04Z"
+      "updatedAt": "2026-12-06T15:50:13Z"
     },
     {
       "id": "ecb53363-918b-5dff-964d-ee3be2bcdeb0",
@@ -4096,22 +3303,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:23:04Z",
-        "notes": "Exam guide objective 3.4: Develop a training pipeline."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:23:04Z",
-      "updatedAt": "2026-11-25T01:23:04Z"
+      "updatedAt": "2026-12-06T15:50:13Z"
     },
     {
       "id": "c464eec6-fbc6-585f-a258-5a32e2411097",
@@ -4162,22 +3356,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:23:11Z",
-        "notes": "Exam guide objective 3.5: Use Hyperopt's fmin operation to tune a model's hyperparameters."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:23:11Z",
-      "updatedAt": "2026-11-25T01:23:11Z"
+      "updatedAt": "2026-12-06T15:50:13Z"
     },
     {
       "id": "d9a9be72-682b-5ede-a9ca-1b59f133cd6f",
@@ -4228,22 +3409,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:23:11Z",
-        "notes": "Exam guide objective 3.5: Use Hyperopt's fmin operation to tune a model's hyperparameters."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:23:11Z",
-      "updatedAt": "2026-11-25T01:23:11Z"
+      "updatedAt": "2026-12-06T15:50:13Z"
     },
     {
       "id": "aa2471ab-7e69-5e9b-921a-0c4357e9733c",
@@ -4294,22 +3462,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:23:18Z",
-        "notes": "Exam guide objective 3.6: Perform random or grid search or Bayesian search as a method for tuning hyperparameters."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:23:18Z",
-      "updatedAt": "2026-11-25T01:23:18Z"
+      "updatedAt": "2026-12-06T15:50:14Z"
     },
     {
       "id": "b5a70bd0-2075-595b-abc2-4a0c400d9972",
@@ -4360,22 +3515,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:23:18Z",
-        "notes": "Exam guide objective 3.6: Perform random or grid search or Bayesian search as a method for tuning hyperparameters."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:23:18Z",
-      "updatedAt": "2026-11-25T01:23:18Z"
+      "updatedAt": "2026-12-06T15:50:14Z"
     },
     {
       "id": "d9ddaac0-dc48-53ca-9a6d-7caa33e9287a",
@@ -4426,22 +3568,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:23:22Z",
-        "notes": "Exam guide objective 3.7: Parallelize single node models for hyperparameter tuning."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:23:22Z",
-      "updatedAt": "2026-11-25T01:23:22Z"
+      "updatedAt": "2026-12-06T15:50:14Z"
     },
     {
       "id": "ee4eaa35-c0f9-50f9-92dc-0f0d13f1b4bb",
@@ -4492,22 +3621,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:23:22Z",
-        "notes": "Exam guide objective 3.7: Parallelize single node models for hyperparameter tuning."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:23:22Z",
-      "updatedAt": "2026-11-25T01:23:22Z"
+      "updatedAt": "2026-12-06T15:50:14Z"
     },
     {
       "id": "e40e9ac9-2173-5a68-bc46-b28e3e2b9c72",
@@ -4558,22 +3674,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:23:26Z",
-        "notes": "Exam guide objective 3.8: Describe the benefits and downsides of using cross-validation over a train-validation split."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:23:26Z",
-      "updatedAt": "2026-11-25T01:23:26Z"
+      "updatedAt": "2026-12-06T15:50:14Z"
     },
     {
       "id": "9902d24f-608c-56cd-8927-db69f12dab45",
@@ -4629,22 +3732,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:23:26Z",
-        "notes": "Exam guide objective 3.8: Describe the benefits and downsides of using cross-validation over a train-validation split."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:23:26Z",
-      "updatedAt": "2026-11-25T01:23:26Z"
+      "updatedAt": "2026-12-06T15:50:14Z"
     },
     {
       "id": "43dbd8c9-3b06-5929-83e8-d26cfe25dac6",
@@ -4695,22 +3785,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:23:21Z",
-        "notes": "Exam guide objective 3.9: Perform cross-validation as a part of model fitting."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:23:21Z",
-      "updatedAt": "2026-11-25T01:23:21Z"
+      "updatedAt": "2026-12-06T15:50:14Z"
     },
     {
       "id": "c1a2ace3-68dc-528d-bc10-1e386e79aa42",
@@ -4761,22 +3838,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:23:21Z",
-        "notes": "Exam guide objective 3.9: Perform cross-validation as a part of model fitting."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:23:21Z",
-      "updatedAt": "2026-11-25T01:23:21Z"
+      "updatedAt": "2026-12-06T15:50:15Z"
     },
     {
       "id": "087020c0-ff43-5e3a-a67c-a16acea06940",
@@ -4827,22 +3891,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:23:32Z",
-        "notes": "Exam guide objective 3.10: Identify the number of models being trained in conjunction with a grid-search and cross-validation process. A blind second pass chose D (35); C (31) was confirmed by hand: 6 x 5 = 30 fits plus one refit."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:23:32Z",
-      "updatedAt": "2026-11-25T01:23:32Z"
+      "updatedAt": "2026-12-06T15:50:15Z"
     },
     {
       "id": "1e329204-082f-5ec9-86d9-8d0d534abcd6",
@@ -4893,22 +3944,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:23:32Z",
-        "notes": "Exam guide objective 3.10: Identify the number of models being trained in conjunction with a grid-search and cross-validation process."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:23:32Z",
-      "updatedAt": "2026-11-25T01:23:32Z"
+      "updatedAt": "2026-12-06T15:50:15Z"
     },
     {
       "id": "e4fa49be-e31d-53e1-9f12-88cb2f549f81",
@@ -4959,22 +3997,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:23:30Z",
-        "notes": "Exam guide objective 3.11: Use common classification metrics: F1, Log Loss, ROC/AUC, etc."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:23:30Z",
-      "updatedAt": "2026-11-25T01:23:30Z"
+      "updatedAt": "2026-12-06T15:50:15Z"
     },
     {
       "id": "ff16142e-708a-5853-a315-2a8e598df659",
@@ -5025,22 +4050,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:23:30Z",
-        "notes": "Exam guide objective 3.11: Use common classification metrics: F1, Log Loss, ROC/AUC, etc."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:23:30Z",
-      "updatedAt": "2026-11-25T01:23:30Z"
+      "updatedAt": "2026-12-06T15:50:15Z"
     },
     {
       "id": "40514a46-b569-5487-a653-764cfdfb47b9",
@@ -5091,22 +4103,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:23:39Z",
-        "notes": "Exam guide objective 3.12: Use common regression metrics: RMSE, MAE, R-squared, etc."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:23:39Z",
-      "updatedAt": "2026-11-25T01:23:39Z"
+      "updatedAt": "2026-12-06T15:50:15Z"
     },
     {
       "id": "488349a2-6049-5ef6-8a73-cb1d50b5f2a7",
@@ -5157,22 +4156,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:23:39Z",
-        "notes": "Exam guide objective 3.12: Use common regression metrics: RMSE, MAE, R-squared, etc."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:23:39Z",
-      "updatedAt": "2026-11-25T01:23:39Z"
+      "updatedAt": "2026-12-06T15:50:15Z"
     },
     {
       "id": "d628350d-7917-5922-8e72-6e3b2c28ab1b",
@@ -5223,22 +4209,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:23:33Z",
-        "notes": "Exam guide objective 3.13: Choose the most appropriate metric for a given scenario objective."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:23:33Z",
-      "updatedAt": "2026-11-25T01:23:33Z"
+      "updatedAt": "2026-12-06T15:50:16Z"
     },
     {
       "id": "e1537fe7-0f2e-5979-a85f-7bc1b6a60778",
@@ -5289,22 +4262,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:23:33Z",
-        "notes": "Exam guide objective 3.13: Choose the most appropriate metric for a given scenario objective."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:23:33Z",
-      "updatedAt": "2026-11-25T01:23:33Z"
+      "updatedAt": "2026-12-06T15:50:16Z"
     },
     {
       "id": "26b992f5-f5a3-53cd-9aba-e5fa9ff2ee24",
@@ -5349,22 +4309,9 @@
       "difficulty": 2,
       "resources": [],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:23:44Z",
-        "notes": "Exam guide objective 3.14: Identify the need to exponentiate log-transformed variables before calculating evaluation metrics or interpreting predictions."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:23:44Z",
-      "updatedAt": "2026-11-25T01:23:44Z"
+      "updatedAt": "2026-12-06T15:50:16Z"
     },
     {
       "id": "7f44d9fe-a0b2-5262-bafd-7a8cbaac9d41",
@@ -5409,22 +4356,9 @@
       "difficulty": 3,
       "resources": [],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:23:44Z",
-        "notes": "Exam guide objective 3.14: Identify the need to exponentiate log-transformed variables before calculating evaluation metrics or interpreting predictions."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:23:44Z",
-      "updatedAt": "2026-11-25T01:23:44Z"
+      "updatedAt": "2026-12-06T15:50:16Z"
     },
     {
       "id": "50c3e41f-16e3-5c92-9184-533895bb8291",
@@ -5475,22 +4409,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:23:42Z",
-        "notes": "Exam guide objective 3.15: Assess the impact of model complexity and the bias variance tradeoff on model performance."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:23:42Z",
-      "updatedAt": "2026-11-25T01:23:42Z"
+      "updatedAt": "2026-12-06T15:50:16Z"
     },
     {
       "id": "3ecea85b-afae-5dfc-997b-1a393b578d3d",
@@ -5541,22 +4462,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:23:42Z",
-        "notes": "Exam guide objective 3.15: Assess the impact of model complexity and the bias variance tradeoff on model performance."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:23:42Z",
-      "updatedAt": "2026-11-25T01:23:42Z"
+      "updatedAt": "2026-12-06T15:50:16Z"
     },
     {
       "id": "601519e4-8c9b-544c-abd2-ad9fbbd78c4c",
@@ -5607,22 +4515,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:23:53Z",
-        "notes": "Exam guide objective 4.1: Identify the differences and advantages of model serving approaches: batch, realtime, and streaming."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:23:53Z",
-      "updatedAt": "2026-11-25T01:23:53Z"
+      "updatedAt": "2026-12-06T15:50:16Z"
     },
     {
       "id": "e6d740ff-1221-5646-b7ad-a03547f8d5b9",
@@ -5673,22 +4568,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:23:53Z",
-        "notes": "Exam guide objective 4.1: Identify the differences and advantages of model serving approaches: batch, realtime, and streaming."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:23:53Z",
-      "updatedAt": "2026-11-25T01:23:53Z"
+      "updatedAt": "2026-12-06T15:50:17Z"
     },
     {
       "id": "f8e987fd-6e36-5dcd-b4bf-7a327c11f6d9",
@@ -5739,22 +4621,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:23:59Z",
-        "notes": "Exam guide objective 4.2: Deploy a custom model to a model endpoint."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:23:59Z",
-      "updatedAt": "2026-11-25T01:23:59Z"
+      "updatedAt": "2026-12-06T15:50:17Z"
     },
     {
       "id": "ba5785f7-e7f8-587a-96c5-032a08d07785",
@@ -5805,22 +4674,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:23:59Z",
-        "notes": "Exam guide objective 4.2: Deploy a custom model to a model endpoint."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:23:59Z",
-      "updatedAt": "2026-11-25T01:23:59Z"
+      "updatedAt": "2026-12-06T15:50:17Z"
     },
     {
       "id": "d22a7bdf-c60a-5690-99fa-7a6efe535ef6",
@@ -5871,22 +4727,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:24:01Z",
-        "notes": "Exam guide objective 4.3: Use pandas to perform batch inference."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:24:01Z",
-      "updatedAt": "2026-11-25T01:24:01Z"
+      "updatedAt": "2026-12-06T15:50:17Z"
     },
     {
       "id": "ea2ac707-1d43-5372-9c34-472add74b070",
@@ -5937,22 +4780,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:24:01Z",
-        "notes": "Exam guide objective 4.3: Use pandas to perform batch inference."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:24:01Z",
-      "updatedAt": "2026-11-25T01:24:01Z"
+      "updatedAt": "2026-12-06T15:50:17Z"
     },
     {
       "id": "37b77ee1-deba-5cb0-8706-ae1f4ad198c3",
@@ -6003,22 +4833,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:24:02Z",
-        "notes": "Exam guide objective 4.4: Identify how streaming inference is performed with Delta Live Tables."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:24:02Z",
-      "updatedAt": "2026-11-25T01:24:02Z"
+      "updatedAt": "2026-12-06T15:50:17Z"
     },
     {
       "id": "256605e0-92a6-5539-8d71-20bbba22c84a",
@@ -6069,22 +4886,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:24:02Z",
-        "notes": "Exam guide objective 4.4: Identify how streaming inference is performed with Delta Live Tables."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:24:02Z",
-      "updatedAt": "2026-11-25T01:24:02Z"
+      "updatedAt": "2026-12-06T15:50:17Z"
     },
     {
       "id": "8b443acd-5b03-548f-87c0-bfbbde7c8a56",
@@ -6135,22 +4939,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:24:17Z",
-        "notes": "Exam guide objective 4.5: Deploy and query a model for realtime inference."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:24:17Z",
-      "updatedAt": "2026-11-25T01:24:17Z"
+      "updatedAt": "2026-12-06T15:50:18Z"
     },
     {
       "id": "4365aa0a-1a29-536f-adf0-958fb72d23b4",
@@ -6201,22 +4992,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:24:17Z",
-        "notes": "Exam guide objective 4.5: Deploy and query a model for realtime inference."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:24:17Z",
-      "updatedAt": "2026-11-25T01:24:17Z"
+      "updatedAt": "2026-12-06T15:50:18Z"
     },
     {
       "id": "9a0c2fa5-73ef-5dc7-8af3-ec2259cbce45",
@@ -6267,22 +5045,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:24:19Z",
-        "notes": "Exam guide objective 4.6: Split traffic between served models on an endpoint for realtime inference."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:24:19Z",
-      "updatedAt": "2026-11-25T01:24:19Z"
+      "updatedAt": "2026-12-06T15:50:18Z"
     },
     {
       "id": "6765c09d-ea84-5071-84cd-6ce2351407c8",
@@ -6333,22 +5098,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:24:19Z",
-        "notes": "Exam guide objective 4.6: Split traffic between served models on an endpoint for realtime inference."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:24:19Z",
-      "updatedAt": "2026-11-25T01:24:19Z"
+      "updatedAt": "2026-12-06T15:50:18Z"
     },
     {
       "id": "f505bd1d-0639-5765-9cda-62972d323cad",
@@ -6399,22 +5151,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:39:46Z",
-        "notes": "Exam guide objective 1.1: Identify the best practices of an MLOps strategy."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:39:46Z",
-      "updatedAt": "2026-11-25T01:39:46Z"
+      "updatedAt": "2026-12-06T15:50:18Z"
     },
     {
       "id": "036c076d-ae61-5bd3-ba0f-8def8ddf2804",
@@ -6465,22 +5204,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:39:46Z",
-        "notes": "Exam guide objective 1.1: Identify the best practices of an MLOps strategy."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:39:46Z",
-      "updatedAt": "2026-11-25T01:39:46Z"
+      "updatedAt": "2026-12-06T15:50:18Z"
     },
     {
       "id": "12677804-f2e2-59b1-954e-fdecca87445b",
@@ -6531,22 +5257,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:39:45Z",
-        "notes": "Exam guide objective 1.2: Identify the advantages of using ML runtimes."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:39:45Z",
-      "updatedAt": "2026-11-25T01:39:45Z"
+      "updatedAt": "2026-12-06T15:50:18Z"
     },
     {
       "id": "1ec32357-792c-509b-ae7b-32e9b5ea99ac",
@@ -6597,22 +5310,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:39:45Z",
-        "notes": "Exam guide objective 1.2: Identify the advantages of using ML runtimes."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:39:45Z",
-      "updatedAt": "2026-11-25T01:39:45Z"
+      "updatedAt": "2026-12-06T15:50:18Z"
     },
     {
       "id": "352c99e0-e3fb-555a-b9c8-344bd24e9761",
@@ -6663,22 +5363,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:39:51Z",
-        "notes": "Exam guide objective 1.3: Identify how AutoML facilitates model/feature selection."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:39:51Z",
-      "updatedAt": "2026-11-25T01:39:51Z"
+      "updatedAt": "2026-12-06T15:50:18Z"
     },
     {
       "id": "3d73b462-16f0-5ee3-a6a4-787c470f64fa",
@@ -6729,22 +5416,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:39:51Z",
-        "notes": "Exam guide objective 1.3: Identify how AutoML facilitates model/feature selection."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:39:51Z",
-      "updatedAt": "2026-11-25T01:39:51Z"
+      "updatedAt": "2026-12-06T15:50:18Z"
     },
     {
       "id": "e759ad03-9319-55aa-a6b8-6dd9984ef8c3",
@@ -6795,22 +5469,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:39:45Z",
-        "notes": "Exam guide objective 1.4: Identify the advantages AutoML brings to the model development process."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:39:45Z",
-      "updatedAt": "2026-11-25T01:39:45Z"
+      "updatedAt": "2026-12-06T15:50:18Z"
     },
     {
       "id": "54a9d5cf-ac01-5ba4-ad0b-306e2c2caa30",
@@ -6861,22 +5522,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:39:45Z",
-        "notes": "Exam guide objective 1.4: Identify the advantages AutoML brings to the model development process."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:39:45Z",
-      "updatedAt": "2026-11-25T01:39:45Z"
+      "updatedAt": "2026-12-06T15:50:19Z"
     },
     {
       "id": "7dd3fdad-95fb-509f-95d0-c733b095e2fb",
@@ -6927,22 +5575,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:00Z",
-        "notes": "Exam guide objective 1.5: Identify the benefits of creating feature store tables at the account level in Unity Catalog vs at the workspace level."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:00Z",
-      "updatedAt": "2026-11-25T01:40:00Z"
+      "updatedAt": "2026-12-06T15:50:19Z"
     },
     {
       "id": "e54effed-e5a3-5558-9789-482d50ebd5ca",
@@ -6993,22 +5628,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:00Z",
-        "notes": "Exam guide objective 1.5: Identify the benefits of creating feature store tables at the account level in Unity Catalog vs at the workspace level."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:00Z",
-      "updatedAt": "2026-11-25T01:40:00Z"
+      "updatedAt": "2026-12-06T15:50:19Z"
     },
     {
       "id": "54ce1e29-0aad-5e92-915a-abd8466734e7",
@@ -7059,22 +5681,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:12Z",
-        "notes": "Exam guide objective 1.6: Create a feature store table in Unity Catalog."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:12Z",
-      "updatedAt": "2026-11-25T01:40:12Z"
+      "updatedAt": "2026-12-06T15:50:19Z"
     },
     {
       "id": "2caf415c-cfbe-55fb-b59e-7e4a238cdc1b",
@@ -7125,22 +5734,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:12Z",
-        "notes": "Exam guide objective 1.6: Create a feature store table in Unity Catalog."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:12Z",
-      "updatedAt": "2026-11-25T01:40:12Z"
+      "updatedAt": "2026-12-06T15:50:19Z"
     },
     {
       "id": "9fdc02f0-914a-520e-9994-661ed66615fb",
@@ -7191,22 +5787,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:12Z",
-        "notes": "Exam guide objective 1.6: Create a feature store table in Unity Catalog."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:12Z",
-      "updatedAt": "2026-11-25T01:40:12Z"
+      "updatedAt": "2026-12-06T15:50:19Z"
     },
     {
       "id": "a08e0c20-5e4c-5a26-ac08-7e6841ff62ea",
@@ -7257,22 +5840,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:11Z",
-        "notes": "Exam guide objective 1.7: Write data to a feature store table."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:11Z",
-      "updatedAt": "2026-11-25T01:40:11Z"
+      "updatedAt": "2026-12-06T15:50:19Z"
     },
     {
       "id": "4c7f357e-ec8f-5dc9-a017-1a5384fe5f1d",
@@ -7323,22 +5893,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:11Z",
-        "notes": "Exam guide objective 1.7: Write data to a feature store table."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:11Z",
-      "updatedAt": "2026-11-25T01:40:11Z"
+      "updatedAt": "2026-12-06T15:50:19Z"
     },
     {
       "id": "70de83cf-5ceb-5122-b22c-936c32115292",
@@ -7389,22 +5946,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:10Z",
-        "notes": "Exam guide objective 1.8: Train a model with features from a feature store table."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:10Z",
-      "updatedAt": "2026-11-25T01:40:10Z"
+      "updatedAt": "2026-12-06T15:50:19Z"
     },
     {
       "id": "f652df93-6fa7-5630-b1c6-8d70f748c559",
@@ -7455,22 +5999,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:10Z",
-        "notes": "Exam guide objective 1.8: Train a model with features from a feature store table."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:10Z",
-      "updatedAt": "2026-11-25T01:40:10Z"
+      "updatedAt": "2026-12-06T15:50:19Z"
     },
     {
       "id": "c17836b0-4f36-5416-af75-81525344b39e",
@@ -7521,22 +6052,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:23Z",
-        "notes": "Exam guide objective 1.9: Score a model using features from a feature store table."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:23Z",
-      "updatedAt": "2026-11-25T01:40:23Z"
+      "updatedAt": "2026-12-06T15:50:19Z"
     },
     {
       "id": "0af3579f-2f7f-5150-85b3-b16b804470cd",
@@ -7587,22 +6105,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:23Z",
-        "notes": "Exam guide objective 1.9: Score a model using features from a feature store table."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:23Z",
-      "updatedAt": "2026-11-25T01:40:23Z"
+      "updatedAt": "2026-12-06T15:50:20Z"
     },
     {
       "id": "73f66f71-fa28-56cf-9ef5-628899ed034a",
@@ -7653,22 +6158,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:26Z",
-        "notes": "Exam guide objective 1.10: Describe the differences between online and offline feature tables."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:26Z",
-      "updatedAt": "2026-11-25T01:40:26Z"
+      "updatedAt": "2026-12-06T15:50:20Z"
     },
     {
       "id": "3b822d10-4bf3-5ba9-90a2-0ad4c74a1cc0",
@@ -7719,22 +6211,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:26Z",
-        "notes": "Exam guide objective 1.10: Describe the differences between online and offline feature tables."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:26Z",
-      "updatedAt": "2026-11-25T01:40:26Z"
+      "updatedAt": "2026-12-06T15:50:20Z"
     },
     {
       "id": "698086c6-8b4b-5022-9621-1e888e64e6e9",
@@ -7785,22 +6264,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:21Z",
-        "notes": "Exam guide objective 1.11: Identify the best run using the MLflow Client API."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:21Z",
-      "updatedAt": "2026-11-25T01:40:21Z"
+      "updatedAt": "2026-12-06T15:50:20Z"
     },
     {
       "id": "1440665f-6249-5b50-9385-9720e74a74e1",
@@ -7851,22 +6317,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:21Z",
-        "notes": "Exam guide objective 1.11: Identify the best run using the MLflow Client API."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:21Z",
-      "updatedAt": "2026-11-25T01:40:21Z"
+      "updatedAt": "2026-12-06T15:50:20Z"
     },
     {
       "id": "7bf53ea7-6f48-5c82-989b-9eeec8276573",
@@ -7917,22 +6370,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:20Z",
-        "notes": "Exam guide objective 1.12: Manually log metrics, artifacts, and models in an MLflow Run."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:20Z",
-      "updatedAt": "2026-11-25T01:40:20Z"
+      "updatedAt": "2026-12-06T15:50:20Z"
     },
     {
       "id": "abd4b9fc-dfa1-5f28-b58a-754dafa8849b",
@@ -7983,22 +6423,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:20Z",
-        "notes": "Exam guide objective 1.12: Manually log metrics, artifacts, and models in an MLflow Run."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:20Z",
-      "updatedAt": "2026-11-25T01:40:20Z"
+      "updatedAt": "2026-12-06T15:50:20Z"
     },
     {
       "id": "4201ed6c-04cd-57f8-989b-9402e85cfeef",
@@ -8049,22 +6476,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:32Z",
-        "notes": "Exam guide objective 1.13: Identify information available in the MLflow UI."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:32Z",
-      "updatedAt": "2026-11-25T01:40:32Z"
+      "updatedAt": "2026-12-06T15:50:20Z"
     },
     {
       "id": "ae1d1b83-fdce-58c7-ab16-4278c4c9da67",
@@ -8115,22 +6529,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:32Z",
-        "notes": "Exam guide objective 1.13: Identify information available in the MLflow UI."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:32Z",
-      "updatedAt": "2026-11-25T01:40:32Z"
+      "updatedAt": "2026-12-06T15:50:23Z"
     },
     {
       "id": "d1936105-31ed-5e4d-b33c-c617ff894ce6",
@@ -8175,22 +6576,9 @@
       "difficulty": 2,
       "resources": [],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:41Z",
-        "notes": "Exam guide objective 1.14: Register a model using the MLflow Client API in the Unity Catalog registry."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:41Z",
-      "updatedAt": "2026-11-25T01:40:41Z"
+      "updatedAt": "2026-12-06T15:50:24Z"
     },
     {
       "id": "f0032269-eaf9-539c-b60a-683a8fe12caf",
@@ -8235,22 +6623,9 @@
       "difficulty": 3,
       "resources": [],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:41Z",
-        "notes": "Exam guide objective 1.14: Register a model using the MLflow Client API in the Unity Catalog registry."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:41Z",
-      "updatedAt": "2026-11-25T01:40:41Z"
+      "updatedAt": "2026-12-06T15:50:24Z"
     },
     {
       "id": "fd838562-366e-56e1-a3ae-4a6cb2a95b86",
@@ -8301,22 +6676,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:43Z",
-        "notes": "Exam guide objective 1.15: Identify benefits of registering models in the Unity Catalog registry over the workspace registry."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:43Z",
-      "updatedAt": "2026-11-25T01:40:43Z"
+      "updatedAt": "2026-12-06T15:50:24Z"
     },
     {
       "id": "e702417f-f35d-59cd-9fef-d00276775539",
@@ -8372,22 +6734,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:43Z",
-        "notes": "Exam guide objective 1.15: Identify benefits of registering models in the Unity Catalog registry over the workspace registry."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:43Z",
-      "updatedAt": "2026-11-25T01:40:43Z"
+      "updatedAt": "2026-12-06T15:50:24Z"
     },
     {
       "id": "023ab671-e29e-535c-8280-d7f3e4940585",
@@ -8438,22 +6787,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:36Z",
-        "notes": "Exam guide objective 1.16: Identify scenarios where promoting code is preferred over promoting models and vice versa."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:36Z",
-      "updatedAt": "2026-11-25T01:40:36Z"
+      "updatedAt": "2026-12-06T15:50:24Z"
     },
     {
       "id": "f91aeed5-c5c6-5a20-b5e3-e7fcd330dc09",
@@ -8504,22 +6840,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:36Z",
-        "notes": "Exam guide objective 1.16: Identify scenarios where promoting code is preferred over promoting models and vice versa."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:36Z",
-      "updatedAt": "2026-11-25T01:40:36Z"
+      "updatedAt": "2026-12-06T15:50:24Z"
     },
     {
       "id": "dfb05185-1c32-5b53-bf9b-bfe517203d3a",
@@ -8570,22 +6893,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:47Z",
-        "notes": "Exam guide objective 1.17: Set or remove a tag for a model."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:47Z",
-      "updatedAt": "2026-11-25T01:40:47Z"
+      "updatedAt": "2026-12-06T15:50:24Z"
     },
     {
       "id": "c53fa48c-bf56-5aae-a109-7ab9041ecbf2",
@@ -8636,22 +6946,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:47Z",
-        "notes": "Exam guide objective 1.17: Set or remove a tag for a model."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:47Z",
-      "updatedAt": "2026-11-25T01:40:47Z"
+      "updatedAt": "2026-12-06T15:50:24Z"
     },
     {
       "id": "a0346770-38a5-5093-b1d1-ef0890b35065",
@@ -8702,22 +6999,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:49Z",
-        "notes": "Exam guide objective 1.18: Promote a challenger model to a champion model using aliases."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:49Z",
-      "updatedAt": "2026-11-25T01:40:49Z"
+      "updatedAt": "2026-12-06T15:50:24Z"
     },
     {
       "id": "331b8956-012f-56e4-81c2-ca18d0f6e8c7",
@@ -8768,22 +7052,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:49Z",
-        "notes": "Exam guide objective 1.18: Promote a challenger model to a champion model using aliases."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:49Z",
-      "updatedAt": "2026-11-25T01:40:49Z"
+      "updatedAt": "2026-12-06T15:50:24Z"
     },
     {
       "id": "ee34acf6-4e6a-5e36-b96c-842877e44939",
@@ -8834,22 +7105,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:40:49Z",
-        "notes": "Exam guide objective 1.18: Promote a challenger model to a champion model using aliases."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:40:49Z",
-      "updatedAt": "2026-11-25T01:40:49Z"
+      "updatedAt": "2026-12-06T15:50:24Z"
     },
     {
       "id": "6152729d-ef54-5345-9107-0f6b7570baa0",
@@ -8900,22 +7158,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:04Z",
-        "notes": "Exam guide objective 2.1: Compute summary statistics on a Spark DataFrame using .summary() or dbutils data summaries."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:04Z",
-      "updatedAt": "2026-11-25T01:41:04Z"
+      "updatedAt": "2026-12-06T15:50:25Z"
     },
     {
       "id": "2a41fe9d-6b2d-5f04-b694-3aafbefbf7c4",
@@ -8966,22 +7211,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:04Z",
-        "notes": "Exam guide objective 2.1: Compute summary statistics on a Spark DataFrame using .summary() or dbutils data summaries."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:04Z",
-      "updatedAt": "2026-11-25T01:41:04Z"
+      "updatedAt": "2026-12-06T15:50:25Z"
     },
     {
       "id": "bbdc022e-949c-57bf-8d93-f07ec2c4b43b",
@@ -9032,22 +7264,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:05Z",
-        "notes": "Exam guide objective 2.2: Remove outliers from a Spark DataFrame based on standard deviation or IQR."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:05Z",
-      "updatedAt": "2026-11-25T01:41:05Z"
+      "updatedAt": "2026-12-06T15:50:25Z"
     },
     {
       "id": "e54a59c5-64ce-53e3-8cc2-50ed8ff77fec",
@@ -9092,22 +7311,9 @@
       "difficulty": 3,
       "resources": [],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:05Z",
-        "notes": "Exam guide objective 2.2: Remove outliers from a Spark DataFrame based on standard deviation or IQR."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:05Z",
-      "updatedAt": "2026-11-25T01:41:05Z"
+      "updatedAt": "2026-12-06T15:50:25Z"
     },
     {
       "id": "f7906dee-a3d5-55b8-9420-0a1757085749",
@@ -9158,22 +7364,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:05Z",
-        "notes": "Exam guide objective 2.3: Create visualizations for categorical or continuous features."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:05Z",
-      "updatedAt": "2026-11-25T01:41:05Z"
+      "updatedAt": "2026-12-06T15:50:25Z"
     },
     {
       "id": "53a1a224-357b-581a-8082-0064ce4449d1",
@@ -9224,22 +7417,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:05Z",
-        "notes": "Exam guide objective 2.3: Create visualizations for categorical or continuous features."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:05Z",
-      "updatedAt": "2026-11-25T01:41:05Z"
+      "updatedAt": "2026-12-06T15:50:25Z"
     },
     {
       "id": "de2be374-2ac3-5871-95ec-8503e5e0d6c8",
@@ -9290,22 +7470,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:08Z",
-        "notes": "Exam guide objective 2.4: Compare two categorical or two continuous features using the appropriate method."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:08Z",
-      "updatedAt": "2026-11-25T01:41:08Z"
+      "updatedAt": "2026-12-06T15:50:25Z"
     },
     {
       "id": "6ea7704e-18b6-513b-b65e-0e26ed809b67",
@@ -9356,22 +7523,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:08Z",
-        "notes": "Exam guide objective 2.4: Compare two categorical or two continuous features using the appropriate method."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:08Z",
-      "updatedAt": "2026-11-25T01:41:08Z"
+      "updatedAt": "2026-12-06T15:50:25Z"
     },
     {
       "id": "5a9896ef-03ea-5e74-9fa6-579ebff8aa65",
@@ -9422,22 +7576,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:22Z",
-        "notes": "Exam guide objective 2.5: Compare and contrast imputing missing values with the mean or median or mode value."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:22Z",
-      "updatedAt": "2026-11-25T01:41:22Z"
+      "updatedAt": "2026-12-06T15:50:26Z"
     },
     {
       "id": "602db35e-1a8f-56ce-b22c-9fd593f0b249",
@@ -9488,22 +7629,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:22Z",
-        "notes": "Exam guide objective 2.5: Compare and contrast imputing missing values with the mean or median or mode value."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:22Z",
-      "updatedAt": "2026-11-25T01:41:22Z"
+      "updatedAt": "2026-12-06T15:50:26Z"
     },
     {
       "id": "4bc5fc11-0a65-5223-ae73-de50d69ce8b3",
@@ -9554,22 +7682,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:36Z",
-        "notes": "Exam guide objective 2.6: Impute missing values with the mode, mean, or median value."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:36Z",
-      "updatedAt": "2026-11-25T01:41:36Z"
+      "updatedAt": "2026-12-06T15:50:26Z"
     },
     {
       "id": "090811d6-2baf-546b-bba7-2c839e545569",
@@ -9620,22 +7735,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:36Z",
-        "notes": "Exam guide objective 2.6: Impute missing values with the mode, mean, or median value."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:36Z",
-      "updatedAt": "2026-11-25T01:41:36Z"
+      "updatedAt": "2026-12-06T15:50:26Z"
     },
     {
       "id": "b1f12409-199b-53fc-9a64-599220dec60f",
@@ -9686,22 +7788,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:36Z",
-        "notes": "Exam guide objective 2.6: Impute missing values with the mode, mean, or median value."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:36Z",
-      "updatedAt": "2026-11-25T01:41:36Z"
+      "updatedAt": "2026-12-06T15:50:26Z"
     },
     {
       "id": "eee51e56-67cc-549e-9346-006d5ec2be3f",
@@ -9752,22 +7841,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:29Z",
-        "notes": "Exam guide objective 2.7: Use one-hot encoding for categorical features."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:29Z",
-      "updatedAt": "2026-11-25T01:41:29Z"
+      "updatedAt": "2026-12-06T15:50:26Z"
     },
     {
       "id": "240cd4f7-a87d-55b2-b3ab-e83c845e5899",
@@ -9818,22 +7894,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:29Z",
-        "notes": "Exam guide objective 2.7: Use one-hot encoding for categorical features."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:29Z",
-      "updatedAt": "2026-11-25T01:41:29Z"
+      "updatedAt": "2026-12-06T15:50:26Z"
     },
     {
       "id": "71e22c3c-77c6-594d-9be5-1aad276bb298",
@@ -9884,22 +7947,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:24Z",
-        "notes": "Exam guide objective 2.8: Identify and explain the model types or data sets for which one-hot encoding is or is not appropriate."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:24Z",
-      "updatedAt": "2026-11-25T01:41:24Z"
+      "updatedAt": "2026-12-06T15:50:26Z"
     },
     {
       "id": "6b25a72b-c6fb-58f6-8064-73314f2e143c",
@@ -9950,22 +8000,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:24Z",
-        "notes": "Exam guide objective 2.8: Identify and explain the model types or data sets for which one-hot encoding is or is not appropriate."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:24Z",
-      "updatedAt": "2026-11-25T01:41:24Z"
+      "updatedAt": "2026-12-06T15:50:26Z"
     },
     {
       "id": "e7c528ea-e614-563f-badd-82a92d14adae",
@@ -10010,22 +8047,9 @@
       "difficulty": 3,
       "resources": [],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:40Z",
-        "notes": "Exam guide objective 2.9: Identify scenarios where log scale transformation is appropriate."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:40Z",
-      "updatedAt": "2026-11-25T01:41:40Z"
+      "updatedAt": "2026-12-06T15:50:26Z"
     },
     {
       "id": "e40f0e99-4fe4-5e43-9726-abcd0aa00cb1",
@@ -10070,22 +8094,9 @@
       "difficulty": 3,
       "resources": [],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:40Z",
-        "notes": "Exam guide objective 2.9: Identify scenarios where log scale transformation is appropriate."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:40Z",
-      "updatedAt": "2026-11-25T01:41:40Z"
+      "updatedAt": "2026-12-06T15:50:26Z"
     },
     {
       "id": "a7a5c999-1d89-514e-870a-9ec6bda5a548",
@@ -10136,22 +8147,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:33Z",
-        "notes": "Exam guide objective 3.1: Use ML foundations to select the appropriate algorithm for a given model scenario."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:33Z",
-      "updatedAt": "2026-11-25T01:41:33Z"
+      "updatedAt": "2026-12-06T15:50:26Z"
     },
     {
       "id": "97603403-2b14-59b5-a244-7d3a990a1614",
@@ -10202,22 +8200,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:33Z",
-        "notes": "Exam guide objective 3.1: Use ML foundations to select the appropriate algorithm for a given model scenario."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:33Z",
-      "updatedAt": "2026-11-25T01:41:33Z"
+      "updatedAt": "2026-12-06T15:50:27Z"
     },
     {
       "id": "d7c1ec2f-fd0a-5baa-ae97-e684a9541172",
@@ -10268,22 +8253,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:39Z",
-        "notes": "Exam guide objective 3.2: Identify methods to mitigate data imbalance in training data."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:39Z",
-      "updatedAt": "2026-11-25T01:41:39Z"
+      "updatedAt": "2026-12-06T15:50:27Z"
     },
     {
       "id": "c388c69f-f2d9-58c1-97ae-ac5e6fc74932",
@@ -10334,22 +8306,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:39Z",
-        "notes": "Exam guide objective 3.2: Identify methods to mitigate data imbalance in training data."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:39Z",
-      "updatedAt": "2026-11-25T01:41:39Z"
+      "updatedAt": "2026-12-06T15:50:27Z"
     },
     {
       "id": "92bb261e-d803-5eaa-9453-46c009385ff6",
@@ -10400,22 +8359,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:49Z",
-        "notes": "Exam guide objective 3.3: Compare estimators and transformers."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:49Z",
-      "updatedAt": "2026-11-25T01:41:49Z"
+      "updatedAt": "2026-12-06T15:50:27Z"
     },
     {
       "id": "3d30ccf2-dd9d-514a-bfaa-a029c4ebb407",
@@ -10466,22 +8412,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:49Z",
-        "notes": "Exam guide objective 3.3: Compare estimators and transformers."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:49Z",
-      "updatedAt": "2026-11-25T01:41:49Z"
+      "updatedAt": "2026-12-06T15:50:27Z"
     },
     {
       "id": "dd7b11a3-7c76-5d26-acfa-f9c721686428",
@@ -10532,22 +8465,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:46Z",
-        "notes": "Exam guide objective 3.4: Develop a training pipeline."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:46Z",
-      "updatedAt": "2026-11-25T01:41:46Z"
+      "updatedAt": "2026-12-06T15:50:27Z"
     },
     {
       "id": "ee622d99-06ec-5a67-8fa2-7a5386fa3060",
@@ -10598,22 +8518,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:46Z",
-        "notes": "Exam guide objective 3.4: Develop a training pipeline."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:46Z",
-      "updatedAt": "2026-11-25T01:41:46Z"
+      "updatedAt": "2026-12-06T15:50:27Z"
     },
     {
       "id": "2f8e2281-1a5e-5e18-ab15-d71bf22ff5bd",
@@ -10664,22 +8571,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:49Z",
-        "notes": "Exam guide objective 3.5: Use Hyperopt's fmin operation to tune a model's hyperparameters."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:49Z",
-      "updatedAt": "2026-11-25T01:41:49Z"
+      "updatedAt": "2026-12-06T15:50:27Z"
     },
     {
       "id": "e2a9af37-744b-5e53-9acd-3fce230a5c77",
@@ -10730,22 +8624,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:49Z",
-        "notes": "Exam guide objective 3.5: Use Hyperopt's fmin operation to tune a model's hyperparameters."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:49Z",
-      "updatedAt": "2026-11-25T01:41:49Z"
+      "updatedAt": "2026-12-06T15:50:27Z"
     },
     {
       "id": "c4b8cab7-1f34-518c-9c02-9cba9a6eedc3",
@@ -10796,22 +8677,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:03Z",
-        "notes": "Exam guide objective 3.6: Perform random or grid search or Bayesian search as a method for tuning hyperparameters."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:03Z",
-      "updatedAt": "2026-11-25T01:42:03Z"
+      "updatedAt": "2026-12-06T15:50:27Z"
     },
     {
       "id": "5578e55f-8f1d-57c3-9d73-4b2cb514aae9",
@@ -10862,22 +8730,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:03Z",
-        "notes": "Exam guide objective 3.6: Perform random or grid search or Bayesian search as a method for tuning hyperparameters."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:03Z",
-      "updatedAt": "2026-11-25T01:42:03Z"
+      "updatedAt": "2026-12-06T15:50:28Z"
     },
     {
       "id": "edfc2376-e557-5207-9c6b-6570c6399f16",
@@ -10928,22 +8783,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:56Z",
-        "notes": "Exam guide objective 3.7: Parallelize single node models for hyperparameter tuning."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:56Z",
-      "updatedAt": "2026-11-25T01:41:56Z"
+      "updatedAt": "2026-12-06T15:50:28Z"
     },
     {
       "id": "0b02d9c8-ba49-5957-a67f-d8ce7a4959bd",
@@ -10994,22 +8836,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:56Z",
-        "notes": "Exam guide objective 3.7: Parallelize single node models for hyperparameter tuning."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:56Z",
-      "updatedAt": "2026-11-25T01:41:56Z"
+      "updatedAt": "2026-12-06T15:50:28Z"
     },
     {
       "id": "4b4cb68c-cd0a-5a68-b614-b89d2adc9c94",
@@ -11060,22 +8889,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:58Z",
-        "notes": "Exam guide objective 3.8: Describe the benefits and downsides of using cross-validation over a train-validation split."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:58Z",
-      "updatedAt": "2026-11-25T01:41:58Z"
+      "updatedAt": "2026-12-06T15:50:28Z"
     },
     {
       "id": "f9341a31-3425-53d3-8bbc-1a58efd15825",
@@ -11126,22 +8942,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:41:58Z",
-        "notes": "Exam guide objective 3.8: Describe the benefits and downsides of using cross-validation over a train-validation split."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:41:58Z",
-      "updatedAt": "2026-11-25T01:41:58Z"
+      "updatedAt": "2026-12-06T15:50:28Z"
     },
     {
       "id": "95a9d475-9ebe-5d92-bc0e-6069be1abe63",
@@ -11192,22 +8995,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:08Z",
-        "notes": "Exam guide objective 3.9: Perform cross-validation as a part of model fitting."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:08Z",
-      "updatedAt": "2026-11-25T01:42:08Z"
+      "updatedAt": "2026-12-06T15:50:28Z"
     },
     {
       "id": "41df642b-9482-5053-8336-2df3d5bb3015",
@@ -11258,22 +9048,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:08Z",
-        "notes": "Exam guide objective 3.9: Perform cross-validation as a part of model fitting."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:08Z",
-      "updatedAt": "2026-11-25T01:42:08Z"
+      "updatedAt": "2026-12-06T15:50:28Z"
     },
     {
       "id": "0dc076fe-8cdd-5122-a9ed-848dfdd48501",
@@ -11324,22 +9101,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:17Z",
-        "notes": "Exam guide objective 3.10: Identify the number of models being trained in conjunction with a grid-search and cross-validation process."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:17Z",
-      "updatedAt": "2026-11-25T01:42:17Z"
+      "updatedAt": "2026-12-06T15:50:28Z"
     },
     {
       "id": "a21cffe4-70b7-5b10-a48e-ec6d8bfe5a00",
@@ -11390,22 +9154,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:17Z",
-        "notes": "Exam guide objective 3.10: Identify the number of models being trained in conjunction with a grid-search and cross-validation process."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:17Z",
-      "updatedAt": "2026-11-25T01:42:17Z"
+      "updatedAt": "2026-12-06T15:50:28Z"
     },
     {
       "id": "025e7939-d96f-5bf5-9897-7d8ab304d5cb",
@@ -11456,22 +9207,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:08Z",
-        "notes": "Exam guide objective 3.11: Use common classification metrics: F1, Log Loss, ROC/AUC, etc."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:08Z",
-      "updatedAt": "2026-11-25T01:42:08Z"
+      "updatedAt": "2026-12-06T15:50:28Z"
     },
     {
       "id": "d1be996c-eeb0-5901-89f1-2eff12243728",
@@ -11522,22 +9260,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:08Z",
-        "notes": "Exam guide objective 3.11: Use common classification metrics: F1, Log Loss, ROC/AUC, etc."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:08Z",
-      "updatedAt": "2026-11-25T01:42:08Z"
+      "updatedAt": "2026-12-06T15:50:28Z"
     },
     {
       "id": "53d55bd7-2104-5afc-8c06-6e08c8aa7eb7",
@@ -11588,22 +9313,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:18Z",
-        "notes": "Exam guide objective 3.12: Use common regression metrics: RMSE, MAE, R-squared, etc."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:18Z",
-      "updatedAt": "2026-11-25T01:42:18Z"
+      "updatedAt": "2026-12-06T15:50:28Z"
     },
     {
       "id": "336710c9-36b7-5337-a2d9-19b3dcde1f8c",
@@ -11654,22 +9366,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:18Z",
-        "notes": "Exam guide objective 3.12: Use common regression metrics: RMSE, MAE, R-squared, etc."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:18Z",
-      "updatedAt": "2026-11-25T01:42:18Z"
+      "updatedAt": "2026-12-06T15:50:29Z"
     },
     {
       "id": "109f23f0-50a7-5923-b2a0-f37b1c254a2c",
@@ -11720,22 +9419,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:18Z",
-        "notes": "Exam guide objective 3.13: Choose the most appropriate metric for a given scenario objective."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:18Z",
-      "updatedAt": "2026-11-25T01:42:18Z"
+      "updatedAt": "2026-12-06T15:50:29Z"
     },
     {
       "id": "de2b3b22-cac2-5a3a-bd02-bbb4f87a4375",
@@ -11786,22 +9472,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:18Z",
-        "notes": "Exam guide objective 3.13: Choose the most appropriate metric for a given scenario objective."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:18Z",
-      "updatedAt": "2026-11-25T01:42:18Z"
+      "updatedAt": "2026-12-06T15:50:29Z"
     },
     {
       "id": "3c1addfd-155d-5058-b5eb-bcbe42ddf2b3",
@@ -11852,22 +9525,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:18Z",
-        "notes": "Exam guide objective 3.13: Choose the most appropriate metric for a given scenario objective."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:18Z",
-      "updatedAt": "2026-11-25T01:42:18Z"
+      "updatedAt": "2026-12-06T15:50:29Z"
     },
     {
       "id": "91604b1f-eb79-5c34-8040-52a850bb6066",
@@ -11918,22 +9578,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:18Z",
-        "notes": "Exam guide objective 3.14: Identify the need to exponentiate log-transformed variables before calculating evaluation metrics or interpreting predictions."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:18Z",
-      "updatedAt": "2026-11-25T01:42:18Z"
+      "updatedAt": "2026-12-06T15:50:29Z"
     },
     {
       "id": "879c2445-bb29-55f0-ba97-d616b4115d6f",
@@ -11984,22 +9631,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:18Z",
-        "notes": "Exam guide objective 3.14: Identify the need to exponentiate log-transformed variables before calculating evaluation metrics or interpreting predictions."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:18Z",
-      "updatedAt": "2026-11-25T01:42:18Z"
+      "updatedAt": "2026-12-06T15:50:29Z"
     },
     {
       "id": "0cecf3d1-7842-5f41-b3d7-46efe8e41e3f",
@@ -12050,22 +9684,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:26Z",
-        "notes": "Exam guide objective 3.15: Assess the impact of model complexity and the bias variance tradeoff on model performance."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:26Z",
-      "updatedAt": "2026-11-25T01:42:26Z"
+      "updatedAt": "2026-12-06T15:50:29Z"
     },
     {
       "id": "05014543-b9de-5e70-9b77-c15ec12a32df",
@@ -12116,22 +9737,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:26Z",
-        "notes": "Exam guide objective 3.15: Assess the impact of model complexity and the bias variance tradeoff on model performance."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:26Z",
-      "updatedAt": "2026-11-25T01:42:26Z"
+      "updatedAt": "2026-12-06T15:50:29Z"
     },
     {
       "id": "6771c6ad-898f-5d5f-af05-86a0e13c6967",
@@ -12182,22 +9790,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:29Z",
-        "notes": "Exam guide objective 4.1: Identify the differences and advantages of model serving approaches: batch, realtime, and streaming."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:29Z",
-      "updatedAt": "2026-11-25T01:42:29Z"
+      "updatedAt": "2026-12-06T15:50:29Z"
     },
     {
       "id": "b7afa22b-f79d-5672-a7f7-f9cf13375149",
@@ -12248,22 +9843,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:29Z",
-        "notes": "Exam guide objective 4.1: Identify the differences and advantages of model serving approaches: batch, realtime, and streaming."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:29Z",
-      "updatedAt": "2026-11-25T01:42:29Z"
+      "updatedAt": "2026-12-06T15:50:29Z"
     },
     {
       "id": "b4b20bb3-be5f-500b-96e5-b7a22a91a4ce",
@@ -12314,22 +9896,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:41Z",
-        "notes": "Exam guide objective 4.2: Deploy a custom model to a model endpoint."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:41Z",
-      "updatedAt": "2026-11-25T01:42:41Z"
+      "updatedAt": "2026-12-06T15:50:29Z"
     },
     {
       "id": "43a31c85-1bc4-5577-b871-f287a4386970",
@@ -12380,22 +9949,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:41Z",
-        "notes": "Exam guide objective 4.2: Deploy a custom model to a model endpoint."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:41Z",
-      "updatedAt": "2026-11-25T01:42:41Z"
+      "updatedAt": "2026-12-06T15:50:29Z"
     },
     {
       "id": "66a97ff8-60f2-59c1-a55b-1e2d0f4143a0",
@@ -12446,22 +10002,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:38Z",
-        "notes": "Exam guide objective 4.3: Use pandas to perform batch inference."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:38Z",
-      "updatedAt": "2026-11-25T01:42:38Z"
+      "updatedAt": "2026-12-06T15:50:30Z"
     },
     {
       "id": "6b4fe3f1-19bc-56c5-9ba3-3fe2372c8231",
@@ -12512,22 +10055,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:38Z",
-        "notes": "Exam guide objective 4.3: Use pandas to perform batch inference."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:38Z",
-      "updatedAt": "2026-11-25T01:42:38Z"
+      "updatedAt": "2026-12-06T15:50:30Z"
     },
     {
       "id": "7e8aa33b-f369-5712-b2aa-96f3d0cf6505",
@@ -12572,22 +10102,9 @@
       "difficulty": 2,
       "resources": [],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:45Z",
-        "notes": "Exam guide objective 4.4: Identify how streaming inference is performed with Delta Live Tables."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:45Z",
-      "updatedAt": "2026-11-25T01:42:45Z"
+      "updatedAt": "2026-12-06T15:50:30Z"
     },
     {
       "id": "a6829d8f-e724-5f38-96e8-23c2e65fa64f",
@@ -12632,22 +10149,9 @@
       "difficulty": 3,
       "resources": [],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:45Z",
-        "notes": "Exam guide objective 4.4: Identify how streaming inference is performed with Delta Live Tables."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:45Z",
-      "updatedAt": "2026-11-25T01:42:45Z"
+      "updatedAt": "2026-12-06T15:50:30Z"
     },
     {
       "id": "facbb437-6993-5953-9d6a-8836ef1afac9",
@@ -12698,22 +10202,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:40Z",
-        "notes": "Exam guide objective 4.5: Deploy and query a model for realtime inference."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:40Z",
-      "updatedAt": "2026-11-25T01:42:40Z"
+      "updatedAt": "2026-12-06T15:50:30Z"
     },
     {
       "id": "216fe258-4181-5264-8c31-665e87228461",
@@ -12764,22 +10255,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:40Z",
-        "notes": "Exam guide objective 4.5: Deploy and query a model for realtime inference."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:40Z",
-      "updatedAt": "2026-11-25T01:42:40Z"
+      "updatedAt": "2026-12-06T15:50:30Z"
     },
     {
       "id": "29dfea97-6175-591f-9ab9-2ad767233c69",
@@ -12830,22 +10308,9 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:59Z",
-        "notes": "Exam guide objective 4.6: Split traffic between served models on an endpoint for realtime inference."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:59Z",
-      "updatedAt": "2026-11-25T01:42:59Z"
+      "updatedAt": "2026-12-06T15:50:30Z"
     },
     {
       "id": "9d4c6161-fa8e-542b-af24-fc4b25a17fb7",
@@ -12896,25 +10361,12 @@
         }
       ],
       "media": [],
-      "status": "draft",
-      "draft": {
-        "fields": [
-          "prompt",
-          "choices",
-          "answer",
-          "explanation",
-          "choiceRationales",
-          "resources"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-25T01:42:59Z",
-        "notes": "Exam guide objective 4.6: Split traffic between served models on an endpoint for realtime inference."
-      },
+      "status": "reviewed",
       "createdAt": "2026-11-25T01:42:59Z",
-      "updatedAt": "2026-11-25T01:42:59Z"
+      "updatedAt": "2026-12-06T15:50:30Z"
     }
   ],
   "quizzes": [],
   "createdAt": "2026-11-25T01:24:34Z",
-  "updatedAt": "2026-11-25T01:43:23Z"
+  "updatedAt": "2026-12-06T15:50:30Z"
 }

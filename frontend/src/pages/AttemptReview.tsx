@@ -7,9 +7,10 @@ import { CONFIDENCE_LABELS } from "../components/Confidence";
 import { Feedback, isWebUrl } from "../components/Feedback";
 import { TutorHelp } from "../components/Tutor";
 import { Markdown } from "../components/Markdown";
+import { QuestionNotes } from "../components/QuestionNotes";
 import { formatDuration, percent } from "../lib/format";
 
-type Filter = "all" | "missed" | "flagged" | "lucky" | "sureWrong";
+type Filter = "all" | "missed" | "flagged" | "lucky" | "sureWrong" | "reported";
 
 export function AttemptReview() {
   const { id = "" } = useParams();
@@ -69,10 +70,13 @@ function Review({ attempt }: { attempt: Attempt }) {
   const flagged = attempt.items.filter((e) => e.response?.flagged);
   const lucky = attempt.items.filter((e) => e.response?.correct && e.response.confidence === 1);
   const sureWrong = attempt.items.filter((e) => e.response && !e.response.correct && e.response.confidence === 3);
-  const shown = { all: attempt.items, missed, flagged, lucky, sureWrong }[filter];
+  // Fixed reports stay listed, so a question doesn't vanish the moment you correct it.
+  const reported = attempt.items.filter((e) => (e.notes ?? []).some((n) => n.kind !== "note"));
+  const shown = { all: attempt.items, missed, flagged, lucky, sureWrong, reported }[filter];
   const reading = useMemo(() => missedResources(attempt), [attempt]);
   const score = attempt.score ?? 0;
-  const took = new Date(attempt.submittedAt!).getTime() - new Date(attempt.startedAt).getTime();
+  const took =
+    new Date(attempt.submittedAt!).getTime() - new Date(attempt.startedAt).getTime() - (attempt.pausedMs ?? 0);
   const topics = useMemo(() => topicBreakdown(attempt), [attempt]);
 
   return (
@@ -86,6 +90,12 @@ function Review({ attempt }: { attempt: Attempt }) {
           ({percent(score, attempt.total)}%) in {formatDuration(took)}
           {attempt.mode === "exam" ? ", timed" : ", practice"}.
         </p>
+        {attempt.plannedTotal != null && (
+          <p className="muted note">
+            Ended early after {attempt.total} of {attempt.plannedTotal} questions. Only the ones you answered are
+            scored and shown here.
+          </p>
+        )}
         <div className="question-actions">
           {missed.length > 0 && (
             <button
@@ -171,6 +181,7 @@ function Review({ attempt }: { attempt: Attempt }) {
             ["flagged", `Flagged (${flagged.length})`],
             ...(sureWrong.length ? [["sureWrong", `Sure but wrong (${sureWrong.length})`] as const] : []),
             ...(lucky.length ? [["lucky", `Lucky guesses (${lucky.length})`] as const] : []),
+            ...(reported.length || filter === "reported" ? [["reported", `Reported (${reported.length})`] as const] : []),
             ["all", `All (${attempt.items.length})`],
           ] as const
         ).map(([key, label]) => (
@@ -194,6 +205,7 @@ function Review({ attempt }: { attempt: Attempt }) {
               flagged: "No flagged questions.",
               lucky: "No lucky guesses.",
               sureWrong: "No answers you were sure of turned out wrong.",
+              reported: "You haven't reported any problems with these questions.",
               all: "",
             }[filter]
           }
@@ -231,6 +243,7 @@ function Review({ attempt }: { attempt: Attempt }) {
                   <Feedback item={e.item} correct={!!e.response?.correct}>
                     <TutorHelp attemptId={attempt.id} item={e.item} response={e.response} />
                   </Feedback>
+                  <QuestionNotes item={e.item} notes={e.notes ?? []} attemptId={attempt.id} canEdit />
                 </>
               )}
             </li>

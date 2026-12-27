@@ -95,6 +95,15 @@ pre code { background: none; padding: 0; }
 .top nav a { color: var(--graphite); text-decoration: none; padding-bottom: 0.15rem; border-bottom: 2px solid transparent; }
 .top nav a.active { color: var(--ink); border-color: var(--form); }
 
+/* phone sync: a quiet status line at the end of the header */
+.cloud { margin-left: auto; display: flex; align-items: baseline; gap: 0.75rem; font-size: var(--t-sm); }
+.cloud .btn { min-height: 0; padding: 0.25rem 0.5rem; }
+.cloud-note { color: var(--graphite); }
+.cloud-note.error { color: var(--miss); }
+.cloud-pending { color: var(--flag); }
+.cloud-off { color: var(--graphite); font-size: var(--t-sm); }
+@media (max-width: 40rem) { .cloud-note, .cloud-off { display: none; } }
+
 .page { max-width: 72rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
 .empty { max-width: var(--measure); }
 
@@ -119,8 +128,11 @@ pre code { background: none; padding: 0; }
 .exam-block + .exam-block { margin-top: 3rem; }
 .exam-head { padding-bottom: 1rem; border-bottom: 2px solid var(--ink); }
 .exam-actions { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; align-items: center; }
-.mock-form { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
-.mock-form input {
+.quiz-builder { flex-basis: 100%; display: grid; gap: 0.6rem; }
+.quiz-builder h3 { font-size: var(--t-base); margin: 0; }
+.builder-row { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; }
+.builder-row .muted { font-size: var(--t-sm); }
+.quiz-builder input {
   width: 4.5rem; font: inherit; padding: 0.3rem 0.4rem; text-align: right;
   border: 1px solid var(--rule); border-radius: var(--radius); background: var(--sheet); color: var(--ink);
 }
@@ -155,6 +167,9 @@ pre code { background: none; padding: 0; }
 .timer-label { color: var(--graphite); font-size: var(--t-sm); }
 .timer.is-low { border-color: var(--flag); color: var(--flag); }
 .timer.is-critical { border-color: var(--miss); color: var(--miss); }
+.runner-clock { display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; flex-shrink: 0; }
+.runner-clock-actions { display: flex; gap: 0.25rem; }
+.runner-clock-actions .btn { padding: 0.25rem 0.6rem; font-size: var(--t-sm); }
 
 /* The answer sheet navigator: numbered bubbles in a grid, filled as you answer. */
 .sheet { position: sticky; top: 1rem; }
@@ -466,3 +481,32 @@ pre code { background: none; padding: 0; }
   .draft-card { padding: 1rem; }
   .top { gap: 1rem; flex-wrap: wrap; }
 }
+
+/* --- your notes and corrections on a question ----------------------------------------------- */
+.qnotes { margin-top: 1.25rem; display: grid; gap: 0.6rem; }
+.qnote-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.qnote {
+  display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: baseline;
+  padding: 0.5rem 0.75rem; border-left: 3px solid var(--graphite); background: var(--sheet);
+  border-radius: 0 var(--radius) var(--radius) 0; font-size: var(--t-sm);
+}
+.qnote:not(.is-note) { border-left-color: var(--flag); }
+.qnote.is-resolved { border-left-color: var(--correct); color: var(--graphite); }
+.qnote-kind { font-weight: 700; }
+.qnote-text { flex: 1 1 20rem; white-space: pre-wrap; }
+.qnote-actions { display: flex; gap: 0.75rem; margin-left: auto; }
+.qnote-buttons { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.qnote-buttons .btn { font-size: var(--t-sm); }
+.qnote-form, .qeditor { display: grid; gap: 0.75rem; padding: 0.75rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--sheet); }
+.qnote-form textarea, .qeditor textarea, .qeditor input:not([type="radio"]):not([type="checkbox"]) {
+  width: 100%; font: inherit; font-weight: 400; padding: 0.4rem 0.5rem; color: var(--ink); background: var(--paper);
+  border: 1px solid var(--rule); border-radius: var(--radius);
+}
+.qeditor .field { display: grid; gap: 0.3rem; border: 0; padding: 0; margin: 0; }
+.qeditor .field > span, .qeditor legend { font-weight: 700; font-size: var(--t-sm); padding: 0; margin-bottom: 0.3rem; }
+.qeditor-choice { display: grid; grid-template-columns: 3rem 1fr; gap: 0.5rem; align-items: start; margin-bottom: 0.6rem; }
+.qeditor-key { display: flex; gap: 0.3rem; align-items: center; font-weight: 700; padding-top: 0.4rem; }
+.qeditor-texts { display: grid; gap: 0.3rem; }
+.qeditor-texts input + input { font-size: var(--t-sm); }
+.qeditor .check { display: flex; gap: 0.5rem; align-items: center; font-size: var(--t-sm); }
+.qeditor .qeditor-texts input + input { font-size: var(--t-sm); }

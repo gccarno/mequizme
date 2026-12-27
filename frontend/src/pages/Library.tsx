@@ -73,37 +73,12 @@ function ExamActions({ exam, packs }: { exam: ExamSummary; packs: PackSummary[] 
     enabled: exam.questionCount > 0,
   });
   const r = stats.data?.readiness;
-  const [count, setCount] = useState(Math.min(45, exam.questionCount));
   const cardsDue = packs.reduce((n, p) => n + p.dueCount, 0);
   const cardsNew = packs.reduce((n, p) => n + p.newCount, 0);
 
   return (
     <div className="exam-actions">
-      {exam.questionCount > 0 && (
-        <form
-          className="mock-form"
-          onSubmit={(e) => {
-            e.preventDefault();
-            start.mutate({ mode: "exam", exam: exam.exam, count });
-          }}
-        >
-          <label>
-            Mock exam with{" "}
-            <input
-              type="number"
-              min={1}
-              max={exam.questionCount}
-              value={count}
-              onChange={(e) => setCount(Number(e.target.value))}
-              aria-label="Number of questions"
-            />{" "}
-            of {exam.questionCount} questions, {count * 2} min
-          </label>
-          <button className="btn primary" disabled={start.isPending}>
-            Start mock exam
-          </button>
-        </form>
-      )}
+      {exam.questionCount > 0 && <QuizBuilder exam={exam} />}
       <div className="exam-links">
         {exam.cardCount > 0 && (
           <button className="btn" onClick={() => navigate(`/study?exam=${encodeURIComponent(exam.exam)}`)}>
@@ -145,6 +120,113 @@ function ExamActions({ exam, packs }: { exam: ExamSummary; packs: PackSummary[] 
       )}
       {start.error && <p className="error">{start.error.message}</p>}
     </div>
+  );
+}
+
+type Pool = NonNullable<AttemptCreate["pool"]>;
+const POOLS: [Pool, string][] = [
+  ["all", "Any question"],
+  ["unseen", "Not answered yet"],
+  ["missed", "Wrong last time"],
+];
+
+/** A new quiz drawn at random from the exam's whole question bank, in blueprint proportions. */
+export function QuizBuilder({ exam }: { exam: ExamSummary }) {
+  const start = useStartAttempt();
+  const [mode, setMode] = useState<AttemptCreate["mode"]>("exam");
+  const [count, setCount] = useState(Math.min(45, exam.questionCount));
+  const [pool, setPool] = useState<Pool>("all");
+  const [off, setOff] = useState<Set<string>>(new Set());
+  const topics = exam.topics.filter((t) => !off.has(t.id));
+  const toggle = (id: string) =>
+    setOff((s) => {
+      const next = new Set(s);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
+
+  return (
+    <form
+      className="quiz-builder"
+      aria-label="New quiz"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const what = mode === "exam" ? "mock exam" : "practice quiz";
+        const from = pool === "all" ? "" : ` (${POOLS.find(([p]) => p === pool)![1].toLowerCase()})`;
+        start.mutate({
+          mode,
+          exam: exam.exam,
+          count,
+          pool,
+          topics: off.size ? topics.map((t) => t.id) : undefined,
+          name: `${exam.name} ${what}${from}`,
+        });
+      }}
+    >
+      <h3>New quiz from the question bank</h3>
+      <div className="builder-row">
+        <label>
+          <input
+            type="number"
+            min={1}
+            max={exam.questionCount}
+            value={count}
+            onChange={(e) => setCount(Math.max(1, Number(e.target.value)))}
+            aria-label="Number of questions"
+          />{" "}
+          questions
+        </label>
+        <div className="seg" role="group" aria-label="Mode">
+          {(
+            [
+              ["exam", `Timed, ${count * 2} min`],
+              ["practice", "Practice, answers as you go"],
+            ] as const
+          ).map(([m, label]) => (
+            <button key={m} type="button" className="btn quiet" aria-pressed={mode === m} onClick={() => setMode(m)}>
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="builder-row">
+        <div className="seg" role="group" aria-label="Questions">
+          {POOLS.map(([p, label]) => (
+            <button key={p} type="button" className="btn quiet" aria-pressed={pool === p} onClick={() => setPool(p)}>
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+      {exam.topics.length > 1 && (
+        <div className="builder-row">
+          <div className="seg" role="group" aria-label="Topics">
+            {exam.topics.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                className="btn quiet"
+                aria-pressed={!off.has(t.id)}
+                onClick={() => toggle(t.id)}
+              >
+                {t.name}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      <div className="builder-row">
+        <button className="btn primary" disabled={start.isPending || topics.length === 0}>
+          Start quiz
+        </button>
+        <span className="muted">
+          {topics.length === 0
+            ? "Pick at least one topic."
+            : `Drawn at random from all ${exam.questionCount} questions each time, weighted like the real exam.`}
+        </span>
+      </div>
+      {start.error && <p className="error">{start.error.message}</p>}
+    </form>
   );
 }
 

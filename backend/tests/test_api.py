@@ -131,3 +131,90 @@ def test_concurrent_answer_and_flag_both_persist(client):
         assert all(f.result().status_code == 200 for f in futures)
     got = client.get(f"/api/attempts/{att['id']}").json()
     assert all(e["response"]["choiceIds"] == ["A"] and e["response"]["flagged"] for e in got["items"])
+
+
+def test_pausing_an_exam_stops_the_clock(client, monkeypatch):
+    t0 = datetime.now(timezone.utc)
+    clock = {"now": t0}
+    monkeypatch.setattr(quiz_api, "now_utc", lambda: clock["now"])
+    att = client.post("/api/attempts", json={"mode": "exam", "packId": SECTION1, "timeLimitSec": 600}).json()
+    url, iid = f"/api/attempts/{att['id']}", att["items"][0]["item"]["id"]
+    deadline = datetime.fromisoformat(att["deadlineAt"])
+
+    clock["now"] = t0 + timedelta(minutes=2)
+    paused = client.post(f"{url}/pause").json()
+    assert paused["pausedAt"] and all("answer" not in e["item"] for e in paused["items"])
+    assert client.put(f"{url}/responses/{iid}", json={"choiceIds": ["B"]}).status_code == 409
+
+    # An hour away is well past the deadline, but a paused exam doesn't run out.
+    clock["now"] = t0 + timedelta(hours=1, minutes=2)
+    assert client.get(url).json()["submittedAt"] is None
+    resumed = client.post(f"{url}/resume").json()
+    assert resumed["pausedAt"] is None and resumed["pausedMs"] == 3_600_000
+    assert datetime.fromisoformat(resumed["deadlineAt"]) == deadline + timedelta(hours=1)
+    assert client.put(f"{url}/responses/{iid}", json={"choiceIds": ["B"]}).status_code == 200
+
+    # The 8 minutes left still run out.
+    clock["now"] = t0 + timedelta(hours=1, minutes=11)
+    assert client.get(url).json()["submittedAt"]
+    assert client.post(f"{url}/resume").status_code == 409
+
+    practice = client.post("/api/attempts", json={"packId": SECTION1}).json()
+    assert client.post(f"/api/attempts/{practice['id']}/pause").status_code == 422
+
+
+def test_ending_an_exam_early_scores_only_what_was_answered(client):
+    att = client.post("/api/attempts", json={"mode": "exam", "packId": SECTION1}).json()
+    url = f"/api/attempts/{att['id']}"
+    ids = [e["item"]["id"] for e in att["items"]]
+    assert client.post(f"{url}/submit", params={"early": True}).status_code == 422  # nothing answered yet
+
+    client.put(f"{url}/responses/{ids[0]}", json={"choiceIds": [SECTION1_KEYS[0]]})
+    client.put(f"{url}/responses/{ids[2]}", json={"choiceIds": ["B"]})  # wrong
+    client.put(f"{url}/responses/{ids[3]}", json={"flagged": True})  # flagged, never answered
+    client.post(f"{url}/pause")
+    done = client.post(f"{url}/submit", params={"early": True}).json()
+    assert done["submittedAt"] and done["pausedAt"] is None
+    assert [e["item"]["id"] for e in done["items"]] == [ids[0], ids[2]]
+    assert (done["score"], done["total"], done["plannedTotal"]) == (1, 2, 10)
+
+    # Only the two answered questions were scheduled for review; skipped ones stay new.
+    with client.app.state.db.connect() as conn:
+        reviewed = {r["item_id"] for r in conn.execute("SELECT item_id FROM reviews")}
+    assert reviewed == {ids[0], ids[2]}
+    assert client.get("/api/attempts").json()[0]["plannedTotal"] == 10
+
+
+def test_exam_left_past_its_deadline_ends_at_the_deadline(client, monkeypatch):
+    """Regression: reopening an expired exam a day later used to record a day-long exam."""
+    att = client.post("/api/attempts", json={"mode": "exam", "packId": SECTION1, "timeLimitSec": 60}).json()
+    monkeypatch.setattr(quiz_api, "now_utc", lambda: datetime.now(timezone.utc) + timedelta(days=1))
+    assert client.get(f"/api/attempts/{att['id']}").json()["submittedAt"] == att["deadlineAt"]
+
+    # Submitting in time still records the moment you submitted.
+    monkeypatch.undo()
+    att = client.post("/api/attempts", json={"mode": "exam", "packId": SECTION1, "timeLimitSec": 60}).json()
+    assert client.post(f"/api/attempts/{att['id']}/submit").json()["submittedAt"] < att["deadlineAt"]
+
+
+def test_multi_answer_questions_say_how_many_to_choose(client):
+    iid = client.get(f"/api/packs/{SECTION1}").json()["items"][0]["id"]
+    with client.app.state.db.connect() as conn:
+        conn.execute("""UPDATE items SET type = 'mcq_multi', body = json_set(body, '$.type', 'mcq_multi',
+                        '$.answer', json('{"choiceIds": ["A", "C"]}')) WHERE id = ?""", (iid,))
+    att = client.post("/api/attempts", json={"mode": "exam", "packId": SECTION1}).json()
+    first, second = att["items"][:2]
+    assert first["chooseCount"] == 2 and "answer" not in first["item"]
+    assert "chooseCount" not in second  # single-answer
+
+
+def test_importing_the_app_leaves_the_database_alone(tmp_path):
+    """The database opens when the server starts. Tests import app.main, and must not touch real data."""
+    import os
+    import subprocess
+    import sys
+
+    db = tmp_path / "data" / "real.db"
+    subprocess.run([sys.executable, "-c", "import app.main"], check=True,
+                   env={**os.environ, "MEQUIZME_DB": str(db), "MEQUIZME_LLM": "off"})
+    assert not db.parent.exists()

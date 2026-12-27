@@ -3,7 +3,7 @@
 A local study tutor for certifications: flashcards, quizzes, timed exams, answer review,
 topic analytics, and (optionally) LLM-generated explanations and new questions.
 
-Status: **Phase 4 – AI tutor.** See the full plan in `docs/plan.md`.
+Status: **Phase 6 – phone companion and cloud sync.** See the full plan in `docs/plan.md`.
 
 ## Run it
 
@@ -27,11 +27,19 @@ Content is read from `content/` at startup (`MEQUIZME_CONTENT` to override). You
 ## What it does
 
 - **Library**: packs grouped by exam. Start a practice quiz, a timed quiz, flashcards, or a
-  **mock exam** that draws questions across packs in proportion to the exam's topic weights.
+  **new quiz from the question bank**: a fresh random draw across packs each time, in proportion
+  to the exam's topic weights. Pick the size, timed or practice, which topics, and whether to draw
+  from any question, ones you haven't answered yet, or ones you got wrong last time.
+- **Notes and corrections**: under any question, in a quiz or on the review page, add a note
+  or report a problem (misleading, wrong answer key, outdated, typo). Once the answer is shown,
+  **Edit question** fixes the wording, choices, key and explanation in the pack file; fixing a
+  key rescores the answers you already gave. The **Notes** page lists open reports.
 - **Practice mode**: each answer is checked right away, with the explanation, why each wrong
   choice is wrong, and reading links. Answers lock once checked.
 - **Timed mode**: countdown (2 min/question by default), answer sheet navigator, flag for review,
   change answers until you submit. The server enforces the deadline and submits for you at 0:00.
+  Pause stops the clock and hides the questions until you resume. End early scores and reviews
+  only the questions you answered; the rest are dropped rather than counted wrong.
 - **Review**: score, time, per-topic breakdown, missed/flagged filters, your answer against the
   correct one, explanations and links, and one-click retake of the missed questions.
 - **Spaced repetition**: flashcards use FSRS (Again/Hard/Good/Easy). Quiz answers feed the same
@@ -77,6 +85,21 @@ removes the marker; rejecting restores the old values. New questions go to
 `content/<exam>/generated.json` with `status: draft` and stay out of quizzes until accepted. The
 tutor never changes an answer key; it flags doubts for you. Links that return 404 are dropped.
 
+## Phone companion and cloud sync
+
+The [StudyDeck](../../note_card_app/note_card_app) Android app is mequizme's phone companion. It offers FSRS review, practice quizzes and exam progress, and syncs with this app through Firestore.
+
+- **Set up the cloud once:** `infra/` is Terraform for one GCP/Firebase project plus three Sentry projects. Follow `infra/README.md`, then run `python scripts/render_env.py` to write `frontend/.env.local` and `backend/.env`. Rebuild the frontend afterwards.
+- **Connect:** click **Connect phone** in the header and sign in with Google. Use the same Google account in StudyDeck.
+- **What syncs:**
+  - Reviewed content goes to the phone.
+  - Flashcard ratings, schedules and submitted quizzes go both ways.
+  - The backend syncs every 5 minutes (`MEQUIZME_SYNC_INTERVAL`, in seconds; 0 turns it off) and whenever you click **Sync now**.
+- **How it works:** the browser only signs in. The local backend keeps the Firebase refresh token in `data/mequizme.db` and syncs over the Firestore REST API as you, so the same security rules apply as on the phone. `docs/sync.md` is the data contract both apps implement.
+- **Sentry:** error reporting is off unless `SENTRY_DSN` (backend) or `VITE_SENTRY_DSN` (frontend build) is set. Request bodies, stack-frame variables and user info are never sent.
+
+`uv run mequizme` loads `backend/.env`. With `fastapi dev`, use `uv run --env-file .env fastapi dev app/main.py`.
+
 ## Tests
 
 ```sh
@@ -84,6 +107,10 @@ cd backend && uv run pytest                      # format, adapters, scheduler, 
 cd frontend && npm test                          # unit tests
 cd frontend && npm run build && npm run e2e      # Playwright: exam, practice, flashcards, progress, tutor
 ```
+
+Tests run on `backend/tests/content/`, a frozen copy of the packs, so accepting drafts or correcting
+questions in `content/` can't break them. Each Playwright test gets its own server and database.
+GitHub Actions runs everything on pull requests and on pushes to `main`.
 
 ## Study Pack format (v2)
 

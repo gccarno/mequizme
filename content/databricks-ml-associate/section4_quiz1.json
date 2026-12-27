@@ -84,18 +84,8 @@
       ],
       "media": [],
       "status": "reviewed",
-      "draft": {
-        "fields": [
-          "explanation",
-          "choiceRationales",
-          "resources",
-          "difficulty"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-23T15:19:10Z"
-      },
       "createdAt": "2026-11-20T02:47:57Z",
-      "updatedAt": "2026-11-23T15:19:10Z"
+      "updatedAt": "2026-12-06T15:50:32Z"
     },
     {
       "id": "91a779db-d44a-5219-b124-2811504a1874",
@@ -149,18 +139,8 @@
       ],
       "media": [],
       "status": "reviewed",
-      "draft": {
-        "fields": [
-          "explanation",
-          "choiceRationales",
-          "resources",
-          "difficulty"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-23T15:19:14Z"
-      },
       "createdAt": "2026-11-20T02:47:57Z",
-      "updatedAt": "2026-11-23T15:19:14Z"
+      "updatedAt": "2026-12-06T15:50:32Z"
     },
     {
       "id": "16a7f37e-ea95-5515-899c-82ad647cd26a",
@@ -209,18 +189,8 @@
       ],
       "media": [],
       "status": "reviewed",
-      "draft": {
-        "fields": [
-          "explanation",
-          "choiceRationales",
-          "resources",
-          "difficulty"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-23T15:19:13Z"
-      },
       "createdAt": "2026-11-20T02:47:57Z",
-      "updatedAt": "2026-11-23T15:19:13Z"
+      "updatedAt": "2026-12-06T15:50:32Z"
     },
     {
       "id": "d87315af-331f-5664-8e19-2681ed5fe69c",
@@ -274,18 +244,8 @@
       ],
       "media": [],
       "status": "reviewed",
-      "draft": {
-        "fields": [
-          "explanation",
-          "choiceRationales",
-          "resources",
-          "difficulty"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-23T15:19:18Z"
-      },
       "createdAt": "2026-11-20T02:47:57Z",
-      "updatedAt": "2026-11-23T15:19:18Z"
+      "updatedAt": "2026-12-06T15:50:32Z"
     },
     {
       "id": "67dac674-c2bf-5bf4-bd8e-40dda154f0a2",
@@ -334,18 +294,8 @@
       ],
       "media": [],
       "status": "reviewed",
-      "draft": {
-        "fields": [
-          "explanation",
-          "choiceRationales",
-          "resources",
-          "difficulty"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-23T15:19:19Z"
-      },
       "createdAt": "2026-11-20T02:47:57Z",
-      "updatedAt": "2026-11-23T15:19:19Z"
+      "updatedAt": "2026-12-06T15:50:32Z"
     },
     {
       "id": "19ab4e73-7007-597c-890e-e6ba31bf5422",
@@ -394,18 +344,8 @@
       ],
       "media": [],
       "status": "reviewed",
-      "draft": {
-        "fields": [
-          "explanation",
-          "choiceRationales",
-          "resources",
-          "difficulty"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-23T15:19:20Z"
-      },
       "createdAt": "2026-11-20T02:47:57Z",
-      "updatedAt": "2026-11-23T15:19:20Z"
+      "updatedAt": "2026-12-06T15:50:32Z"
     },
     {
       "id": "4183b47c-05ce-5546-91fc-23a4763913a1",
@@ -459,18 +399,8 @@
       ],
       "media": [],
       "status": "reviewed",
-      "draft": {
-        "fields": [
-          "explanation",
-          "choiceRationales",
-          "resources",
-          "difficulty"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-23T15:19:25Z"
-      },
       "createdAt": "2026-11-20T02:47:57Z",
-      "updatedAt": "2026-11-23T15:19:25Z"
+      "updatedAt": "2026-12-06T15:50:33Z"
     },
     {
       "id": "19bc10eb-0f4a-586e-8d16-14a8f9a1be6a",
@@ -519,18 +449,8 @@
       ],
       "media": [],
       "status": "reviewed",
-      "draft": {
-        "fields": [
-          "explanation",
-          "choiceRationales",
-          "resources",
-          "difficulty"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-23T15:19:29Z"
-      },
       "createdAt": "2026-11-20T02:47:57Z",
-      "updatedAt": "2026-11-23T15:19:29Z"
+      "updatedAt": "2026-12-06T15:50:33Z"
     },
     {
       "id": "5c151ff4-052f-5251-83c6-3b326d988881",
@@ -579,18 +499,8 @@
       ],
       "media": [],
       "status": "reviewed",
-      "draft": {
-        "fields": [
-          "explanation",
-          "choiceRationales",
-          "resources",
-          "difficulty"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-23T15:19:25Z"
-      },
       "createdAt": "2026-11-20T02:47:57Z",
-      "updatedAt": "2026-11-23T15:19:25Z"
+      "updatedAt": "2026-12-06T15:50:33Z"
     },
     {
       "id": "eaf44782-bcab-5f89-9cf7-f6aebff6dfb7",
@@ -639,18 +549,8 @@
       ],
       "media": [],
       "status": "reviewed",
-      "draft": {
-        "fields": [
-          "explanation",
-          "choiceRationales",
-          "resources",
-          "difficulty"
-        ],
-        "by": "sonnet via Claude Code",
-        "at": "2026-11-23T15:19:31Z"
-      },
       "createdAt": "2026-11-20T02:47:57Z",
-      "updatedAt": "2026-11-23T15:19:31Z"
+      "updatedAt": "2026-12-06T15:50:33Z"
     }
   ],
   "quizzes": [
@@ -675,5 +575,5 @@
     }
   ],
   "createdAt": "2026-11-20T02:47:57Z",
-  "updatedAt": "2026-11-23T15:19:31Z"
+  "updatedAt": "2026-12-06T15:50:33Z"
 }

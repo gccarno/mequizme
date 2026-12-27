@@ -37,7 +37,10 @@ export function History() {
               <td>
                 <Link to={a.submittedAt ? `/attempt/${a.id}/review` : `/attempt/${a.id}`}>{a.name}</Link>
               </td>
-              <td>{a.mode === "exam" ? "Timed" : "Practice"}</td>
+              <td>
+                {a.mode === "exam" ? "Timed" : "Practice"}
+                {a.plannedTotal != null && `, ended early (${a.total} of ${a.plannedTotal})`}
+              </td>
               <td>{formatDate(a.startedAt)}</td>
               <td className="num">
                 {a.submittedAt ? `${a.score}/${a.total} (${percent(a.score ?? 0, a.total)}%)` : "In progress"}

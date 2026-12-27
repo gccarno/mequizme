@@ -41,7 +41,41 @@ export type AttemptItem = Item & { packId?: string; packName?: string; missing?:
 export interface AttemptEntry {
   item: AttemptItem;
   revealed?: boolean;
+  /** Multi-answer questions: how many choices are correct. */
+  chooseCount?: number;
   response: ResponseView | null;
+  notes: Note[];
+}
+
+export type NoteKind = "note" | "misleading" | "wrong_answer" | "outdated" | "typo";
+
+export interface Note {
+  id: string;
+  itemId: string;
+  attemptId: string | null;
+  kind: NoteKind;
+  text: string;
+  createdAt: string;
+  resolvedAt: string | null;
+}
+
+export type ListedNote = Note & {
+  item: { id: string; prompt?: string; packId?: string; packName?: string; missing?: boolean };
+};
+
+/** Fields to replace on a question. "" or [] clears an optional field. */
+export interface ItemEdit {
+  prompt?: string;
+  choices?: { id: string; text: string }[];
+  answer?: { choiceIds?: string[]; text?: string; accepted?: string[] };
+  explanation?: string;
+  choiceRationales?: Record<string, string>;
+  resolveNotes?: string[];
+}
+
+export interface ItemEditResult {
+  item: Item;
+  regraded: { responses: number; attempts: number };
 }
 
 export interface AttemptSummary {
@@ -53,6 +87,11 @@ export interface AttemptSummary {
   exam: string | null;
   startedAt: string;
   deadlineAt: string | null;
+  /** Set while a timed exam is paused. */
+  pausedAt?: string | null;
+  pausedMs?: number;
+  /** The exam's original length when it was ended early; total is then the questions answered. */
+  plannedTotal?: number | null;
   submittedAt: string | null;
   score: number | null;
   total: number;
@@ -76,6 +115,7 @@ export interface AttemptCreate {
   shuffle?: boolean;
   name?: string;
   drill?: boolean;
+  pool?: "all" | "unseen" | "missed";
 }
 
 export interface ResponseIn {
@@ -184,6 +224,22 @@ export interface ChatContext {
   topic?: string;
 }
 
+export interface CloudStatus {
+  configured: boolean;
+  connected: boolean;
+  email: string | null;
+  lastSync: string | null;
+  lastError: string | null;
+  pending: number;
+  syncing: boolean;
+}
+
+export interface SyncResult {
+  pushed: Record<string, number>;
+  pulled: Record<string, number>;
+  status: CloudStatus;
+}
+
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
     super(message);
@@ -227,7 +283,10 @@ export const api = {
       method: "PUT",
       body: JSON.stringify(body),
     }),
-  submit: (attemptId: string) => request<Attempt>(`/api/attempts/${attemptId}/submit`, { method: "POST" }),
+  submit: (attemptId: string, early = false) =>
+    request<Attempt>(`/api/attempts/${attemptId}/submit${early ? "?early=true" : ""}`, { method: "POST" }),
+  pause: (attemptId: string) => request<Attempt>(`/api/attempts/${attemptId}/pause`, { method: "POST" }),
+  resume: (attemptId: string) => request<Attempt>(`/api/attempts/${attemptId}/resume`, { method: "POST" }),
   deleteAttempt: (attemptId: string) => request<void>(`/api/attempts/${attemptId}`, { method: "DELETE" }),
   studyQueue: (params: { packId?: string; exam?: string }) =>
     request<StudyQueue>(`/api/study/queue${qs(params)}`),
@@ -261,6 +320,21 @@ export const api = {
     request<Item>(`/api/items/${itemId}/accept`, { method: "POST", body: JSON.stringify(edits ?? {}) }),
   rejectDraft: (itemId: string) =>
     request<{ deleted: boolean; item: Item | null }>(`/api/items/${itemId}/reject`, { method: "POST" }),
+  cloudStatus: () => request<CloudStatus>("/api/cloud/status"),
+  cloudConnect: (idToken: string, refreshToken: string) =>
+    request<CloudStatus>("/api/cloud/session", { method: "POST", body: JSON.stringify({ idToken, refreshToken }) }),
+  cloudDisconnect: () => request<void>("/api/cloud/session", { method: "DELETE" }),
+  cloudSync: () => request<SyncResult>("/api/cloud/sync", { method: "POST" }),
   dueQuestions: (params: { packId?: string; exam?: string }) =>
     request<{ count: number; itemIds: string[] }>(`/api/study/due-questions${qs(params)}`),
+  item: (id: string) => request<Item>(`/api/study/items/${encodeURIComponent(id)}`),
+  editItem: (id: string, body: ItemEdit) =>
+    request<ItemEditResult>(`/api/items/${encodeURIComponent(id)}`, { method: "PUT", body: JSON.stringify(body) }),
+  addNote: (itemId: string, body: { kind: NoteKind; text: string; attemptId?: string }) =>
+    request<Note>(`/api/items/${encodeURIComponent(itemId)}/notes`, { method: "POST", body: JSON.stringify(body) }),
+  updateNote: (id: string, body: { text?: string; resolved?: boolean }) =>
+    request<Note>(`/api/notes/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
+  deleteNote: (id: string) => request<void>(`/api/notes/${id}`, { method: "DELETE" }),
+  notes: (status: "open" | "all") => request<ListedNote[]>(`/api/notes${qs({ status })}`),
+  noteCount: () => request<{ open: number }>("/api/notes/count"),
 };

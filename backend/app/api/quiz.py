@@ -197,6 +197,9 @@ def _end_early(conn, att: sqlite3.Row) -> None:
 
 
 def _submit(conn, att: sqlite3.Row, now: datetime) -> None:
+    # An exam left open past its deadline ended at the deadline, however much later we notice.
+    # Its reviews are still dated now, so they can't land before a later review of the same item.
+    ended = min(now, datetime.fromisoformat(att["deadline_at"])) if att["deadline_at"] else now
     item_ids = json.loads(att["item_ids"])
     items = load_items(conn, item_ids)
     responses = {
@@ -213,7 +216,7 @@ def _submit(conn, att: sqlite3.Row, now: datetime) -> None:
             rating = 1 if not correct else 2 if (r and r["confidence"] == 1) else 3
             record_review(conn, iid, rating, "quiz", now)
     conn.execute(
-        "UPDATE attempts SET submitted_at = ?, score = ? WHERE id = ?", (now.isoformat(), score, att["id"])
+        "UPDATE attempts SET submitted_at = ?, score = ? WHERE id = ?", (ended.isoformat(), score, att["id"])
     )
 
 
@@ -263,9 +266,11 @@ def _view(conn, att: sqlite3.Row) -> dict:
             out_items.append({"item": {"id": iid, "missing": True}, "response": _response_dict(r, submitted)})
             continue
         reveal = submitted or (att["mode"] == "practice" and r is not None and r["answered_at"] is not None)
+        # How many to pick is part of the question, like on the real exam, so it isn't hidden with the key.
+        choose = {"chooseCount": len(item["answer"]["choiceIds"])} if item["type"] == "mcq_multi" else {}
         if not reveal:
             item = {k: v for k, v in item.items() if k not in HIDDEN_FIELDS}
-        out_items.append({"item": item, "revealed": reveal, "response": _response_dict(r, reveal)})
+        out_items.append({"item": item, "revealed": reveal, "response": _response_dict(r, reveal), **choose})
     notes = notes_for(conn, item_ids)
     for e in out_items:
         e["notes"] = notes.get(e["item"]["id"], [])

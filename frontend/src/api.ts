@@ -41,6 +41,8 @@ export type AttemptItem = Item & { packId?: string; packName?: string; missing?:
 export interface AttemptEntry {
   item: AttemptItem;
   revealed?: boolean;
+  /** Multi-answer questions: how many choices are correct. */
+  chooseCount?: number;
   response: ResponseView | null;
   notes: Note[];
 }

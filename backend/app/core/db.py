@@ -156,11 +156,16 @@ def _migrate(conn: sqlite3.Connection) -> None:
 class Database:
     def __init__(self, path: Path | str):
         self.path = str(path)
+
+    def init(self) -> Database:
+        """Create the file and bring its tables up to date. Called when the server starts, not when
+        the app is built, so importing app.main (as tests do) never touches your data."""
         if self.path != ":memory:":
             Path(self.path).parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as conn:
             conn.executescript(SCHEMA)
             _migrate(conn)
+        return self
 
     @contextmanager
     def connect(self) -> Iterator[sqlite3.Connection]:

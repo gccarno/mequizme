@@ -35,6 +35,7 @@ function Runner({ attempt }: { attempt: Attempt }) {
   // "submit": the normal end of an exam. "early": stop now and score only what's answered.
   const [confirming, setConfirming] = useState<null | "submit" | "early">(null);
   const shownAt = useRef(Date.now());
+  const checking = useRef<string | null>(null); // question whose practice answer is being saved
 
   const entry = attempt.items[index];
   const item = entry.item;
@@ -50,6 +51,15 @@ function Runner({ attempt }: { attempt: Attempt }) {
     shownAt.current = Date.now();
   }, [index]);
 
+  // Time spent paused isn't time spent on the question.
+  useEffect(() => {
+    if (!paused) return;
+    const spent = Date.now() - shownAt.current;
+    return () => {
+      shownAt.current = Date.now() - spent;
+    };
+  }, [paused]);
+
   const putEntry = useCallback(
     (e: AttemptEntry) =>
       qc.setQueryData<Attempt>(["attempt", attempt.id], (old) =>
@@ -60,11 +70,19 @@ function Runner({ attempt }: { attempt: Attempt }) {
 
   const save = useMutation({
     scope: { id: `attempt-${attempt.id}` }, // run saves in order, never in parallel
-    mutationFn:({ itemId, body }: { itemId: string; body: ResponseIn }) =>
+    mutationFn: ({ itemId, body }: { itemId: string; body: ResponseIn }) =>
       api.saveResponse(attempt.id, itemId, body),
-    onSuccess: (e) => {
+    onSuccess: (e, { body }) => {
       putEntry(e);
-      setDrafts(({ [e.item.id]: _done, ...rest }) => rest);
+      // Drop the local pick only once that pick is saved: a flag or a confidence rating doesn't save it.
+      setDrafts((d) => {
+        if (!body.choiceIds || d[e.item.id]?.join() !== body.choiceIds.join()) return d;
+        const { [e.item.id]: _saved, ...rest } = d;
+        return rest;
+      });
+    },
+    onSettled: (_e, _err, { itemId, body }) => {
+      if (body.choiceIds && checking.current === itemId) checking.current = null;
     },
     onError: () => qc.invalidateQueries({ queryKey: ["attempt", attempt.id] }), // e.g. time ran out
   });
@@ -120,7 +138,8 @@ function Runner({ attempt }: { attempt: Attempt }) {
   };
 
   const check = () => {
-    if (!selected.length || revealed) return;
+    if (!selected.length || revealed || checking.current === item.id) return; // e.g. Enter pressed twice
+    checking.current = item.id;
     save.mutate({
       itemId: item.id,
       body: { choiceIds: selected, timeMs: elapsed(), ...(confidence ? { confidence } : {}) },
@@ -148,7 +167,11 @@ function Runner({ attempt }: { attempt: Attempt }) {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       // Typing a note or a correction must not pick answers or move on.
-      if (["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
+      // A clicked choice is an input too, but there shortcuts still work, except the arrows: those
+      // already move between the choices.
+      const onChoice = t.tagName === "INPUT" && !!t.closest(".bubbles") && !e.key.startsWith("Arrow");
+      if (!onChoice && ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName)) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (paused || confirming) return; // the dialog's own buttons handle keys
       const choices = item.choices ?? [];
       const key = e.key.toUpperCase();
@@ -268,7 +291,7 @@ function Runner({ attempt }: { attempt: Attempt }) {
         <article className="question">
           <p className="question-meta">
             Question {index + 1} of {attempt.total}
-            {multi && `. Choose ${item.answer?.choiceIds?.length ?? "all that apply"}.`}
+            {multi && `. Choose ${entry.chooseCount ?? "all that apply"}.`}
             {entry.response?.flagged && <span className="flag-note"> Flagged for review</span>}
           </p>
           {item.missing ? (

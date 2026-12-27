@@ -342,8 +342,8 @@ def test_migrates_pre_sync_database(tmp_path):
     conn.commit()
     conn.close()
 
-    Database(path)
-    Database(path)  # idempotent
+    Database(path).init()
+    Database(path).init()  # idempotent
     with Database(path).connect() as conn:
         uuids = [r[0] for r in conn.execute("SELECT uuid FROM reviews")]
         assert len(set(uuids)) == 2 and all(uuids)

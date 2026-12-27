@@ -108,6 +108,10 @@ cd frontend && npm test                          # unit tests
 cd frontend && npm run build && npm run e2e      # Playwright: exam, practice, flashcards, progress, tutor
 ```
 
+Tests run on `backend/tests/content/`, a frozen copy of the packs, so accepting drafts or correcting
+questions in `content/` can't break them. Each Playwright test gets its own server and database.
+GitHub Actions runs everything on pull requests and on pushes to `main`.
+
 ## Study Pack format (v2)
 
 All content lives as JSON files in `content/`, one file per pack (a deck or a quiz bank).

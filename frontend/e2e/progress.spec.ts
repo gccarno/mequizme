@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./server";
 
 const shots = process.env.E2E_SHOTS;
 const snap = async (page: import("@playwright/test").Page, name: string) => {

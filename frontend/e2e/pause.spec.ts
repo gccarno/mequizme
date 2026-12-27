@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./server";
 
 const shots = process.env.E2E_SHOTS;
 const snap = async (page: import("@playwright/test").Page, name: string) => {
@@ -35,7 +35,7 @@ test("pause a timed exam, then end it early and review only what was answered", 
   await expect(page.getByText(/Only the 2 questions you answered will be scored/)).toBeVisible();
   await snap(page, "24-end-early");
   await page.getByRole("button", { name: "End and see results" }).click();
-  await expect(page.getByText(/^[0-2] of 2 correct$/)).toBeVisible(); // notes.spec may have changed Q1's key
+  await expect(page.getByText("1 of 2 correct")).toBeVisible();
   await expect(page.getByText("Ended early after 2 of 10 questions.")).toBeVisible();
   await page.getByRole("tab", { name: /^All/ }).click();
   await expect(page.locator(".review-item")).toHaveCount(2);

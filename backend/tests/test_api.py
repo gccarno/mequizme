@@ -183,3 +183,38 @@ def test_ending_an_exam_early_scores_only_what_was_answered(client):
         reviewed = {r["item_id"] for r in conn.execute("SELECT item_id FROM reviews")}
     assert reviewed == {ids[0], ids[2]}
     assert client.get("/api/attempts").json()[0]["plannedTotal"] == 10
+
+
+def test_exam_left_past_its_deadline_ends_at_the_deadline(client, monkeypatch):
+    """Regression: reopening an expired exam a day later used to record a day-long exam."""
+    att = client.post("/api/attempts", json={"mode": "exam", "packId": SECTION1, "timeLimitSec": 60}).json()
+    monkeypatch.setattr(quiz_api, "now_utc", lambda: datetime.now(timezone.utc) + timedelta(days=1))
+    assert client.get(f"/api/attempts/{att['id']}").json()["submittedAt"] == att["deadlineAt"]
+
+    # Submitting in time still records the moment you submitted.
+    monkeypatch.undo()
+    att = client.post("/api/attempts", json={"mode": "exam", "packId": SECTION1, "timeLimitSec": 60}).json()
+    assert client.post(f"/api/attempts/{att['id']}/submit").json()["submittedAt"] < att["deadlineAt"]
+
+
+def test_multi_answer_questions_say_how_many_to_choose(client):
+    iid = client.get(f"/api/packs/{SECTION1}").json()["items"][0]["id"]
+    with client.app.state.db.connect() as conn:
+        conn.execute("""UPDATE items SET type = 'mcq_multi', body = json_set(body, '$.type', 'mcq_multi',
+                        '$.answer', json('{"choiceIds": ["A", "C"]}')) WHERE id = ?""", (iid,))
+    att = client.post("/api/attempts", json={"mode": "exam", "packId": SECTION1}).json()
+    first, second = att["items"][:2]
+    assert first["chooseCount"] == 2 and "answer" not in first["item"]
+    assert "chooseCount" not in second  # single-answer
+
+
+def test_importing_the_app_leaves_the_database_alone(tmp_path):
+    """The database opens when the server starts. Tests import app.main, and must not touch real data."""
+    import os
+    import subprocess
+    import sys
+
+    db = tmp_path / "data" / "real.db"
+    subprocess.run([sys.executable, "-c", "import app.main"], check=True,
+                   env={**os.environ, "MEQUIZME_DB": str(db), "MEQUIZME_LLM": "off"})
+    assert not db.parent.exists()

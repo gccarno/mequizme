@@ -54,6 +54,7 @@ def create_app(content_dir: Path | None = None, db_path: Path | str | None = Non
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
+        app.state.db.init()
         with app.state.db.connect() as conn:
             report = ingest_dir(conn, content_dir)
         log.info("ingested %d packs / %d items from %s", report.packs, report.items, content_dir)
